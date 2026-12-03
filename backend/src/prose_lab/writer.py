@@ -1,0 +1,458 @@
+from __future__ import annotations
+
+import importlib.util
+import json
+import os
+import platform
+import re
+import signal
+import subprocess
+import sys
+import tempfile
+import threading
+import time
+from pathlib import Path
+
+import httpx
+
+from .core import (
+    CHUNK_WORDS,
+    HEMMINGWAY_API,
+    LICENSE_NOTICE,
+    MAX_INPUT_WORDS,
+    MODEL_BYTES,
+    MODEL_REPO,
+    MODEL_REVISION,
+    protected_literals,
+    words,
+)
+from .fidelity import mlx_review, review_prompt
+
+STYLES = {
+    "case_first": "If there is a suitable concrete example already in the passage, move it to the opening and explain the argument from that example. Keep citations with their claims. Preserve the substance if there is no suitable example.",
+    "natural": "Write clear, natural prose with varied sentence lengths and concrete explanations. Avoid ornamental transitions and generic conclusions.",
+    "direct": "Use direct, economical sentences and a straightforward sequence. Explain each point where it is needed without adding claims.",
+    "explanatory": "Make the explanation easy to follow through concrete relationships and sensible paragraph breaks. Preserve every qualification and technical distinction.",
+}
+
+
+def system_prompt(style: str, instructions: str, source: str = "") -> str:
+    if style == "simple":
+        return "Humanize the following text:"
+    return (
+        "You are a careful prose editor. Rewrite the supplied excerpt without adding, omitting, or changing its claims. "
+        "Preserve every number, name, URL, citation, Markdown heading, list order, and code fragment exactly. "
+        "Keep Markdown formatting and link targets. Aim for the same length. Preserve hypothetical or proposed statements as hypothetical or proposed, and observed statements as observed. Do not introduce new actions or examples. Do not invent personal experience or evidence. Return only the rewritten excerpt, "
+        "without an introduction, commentary, quotation wrapper, or reasoning tags. "
+        + STYLES[style]
+        + (" Additional editing preferences: " + instructions if instructions else "")
+        + (
+            " Preserve these exact source literals within their original claims: "
+            + json.dumps(sorted(x for x in protected_literals(source) if len(x) < 300), ensure_ascii=False)
+            + ". Do not append a separate list of literals."
+            if source
+            else ""
+        )
+    )
+
+
+def chunks(text: str, limit: int = CHUNK_WORDS) -> list[dict]:
+    """Lossless paragraph segmentation. Headings and fenced code bypass generation."""
+    if words(text) > MAX_INPUT_WORDS:
+        raise ValueError(f"Rewrite at most {MAX_INPUT_WORDS:,} words per job. Split a longer document into sections.")
+    atoms = re.split(r"(?m)(^```[^\n]*\n[\s\S]*?^```[^\n]*(?:\n|$)|^#{1,6} [^\n]*(?:\n|$)|\n[ \t]*\n)", text)
+    output, buffer = [], ""
+
+    def flush():
+        nonlocal buffer
+        if buffer:
+            output.append({"text": buffer, "protected": not buffer.strip()})
+            buffer = ""
+
+    for atom in atoms:
+        if not atom:
+            continue
+        protected = bool(re.match(r"^(?:```|#{1,6} )", atom))
+        if protected:
+            flush()
+            output.append({"text": atom, "protected": True, "reason": "heading or fenced code"})
+            continue
+        if words(buffer + atom) <= limit:
+            buffer += atom
+            continue
+        flush()
+        # Very long paragraphs split at sentence boundaries, then whitespace. No tail is discarded.
+        pieces = re.findall(r"\S+\s*|\s+", atom)
+        for piece in pieces:
+            if buffer and words(buffer + piece) > limit:
+                flush()
+            buffer += piece
+    flush()
+    assert "".join(c["text"] for c in output) == text
+    return output
+
+
+def worker_command(mode: str, source: Path, output: Path, python_path: str = "") -> list[str]:
+    if python_path:
+        return [python_path, "-m", "prose_lab", mode, str(source), str(output)]
+    if getattr(sys, "frozen", False):
+        return [sys.executable, mode, str(source), str(output)]
+    return [sys.executable, "-m", "prose_lab", mode, str(source), str(output)]
+
+
+def status(settings: dict, *, has_writer_key: bool = False) -> dict:
+    supported = platform.system() == "Darwin" and platform.machine() == "arm64"
+    if settings["provider"] == "openai_compatible":
+        needs_key = settings["base_url"] == HEMMINGWAY_API and not has_writer_key
+        return {
+            "provider": settings["provider"],
+            "available": bool(settings["base_url"] and settings["model_name"]) and not needs_key,
+            "status": (
+                "Enter your Hemmingway API key for this session."
+                if needs_key
+                else "Configured endpoint; availability is checked when a rewrite starts."
+            ),
+            "model_name": settings["model_name"],
+            "model_path": "",
+            "license_notice": "Provider terms and inference charges apply; hosted generation is not free.",
+            "download_bytes": MODEL_BYTES,
+            "platform_supported": supported,
+            "can_install": False,
+            "max_input_words": MAX_INPUT_WORDS,
+        }
+    path = Path(settings["model_path"]) if settings["model_path"] else Path("/__missing__")
+    model_ready = (path / "config.json").is_file() and bool(list(path.glob("*.safetensors")))
+    index = path / "model.safetensors.index.json"
+    if model_ready and index.is_file():
+        try:
+            names = set(json.loads(index.read_text())["weight_map"].values())
+            model_ready = bool(names) and all((path / name).is_file() for name in names)
+        except (ValueError, KeyError, TypeError):
+            model_ready = False
+    external = bool(settings["python_path"] and Path(settings["python_path"]).is_file())
+    runtime = external or importlib.util.find_spec("mlx_lm") is not None
+    model_ready = model_ready and not (path / ".cache/prose-lab-installing").exists()
+    available = supported and model_ready and runtime
+    description = (
+        "Ready for local inference."
+        if available
+        else (
+            "Local MLX requires Apple Silicon."
+            if not supported
+            else "Select or download the local model."
+            if not model_ready
+            else "The MLX runtime is unavailable in this build."
+        )
+    )
+    return {
+        "provider": "mlx",
+        "available": available,
+        "status": description,
+        "model_name": "Hemmingway-1.5 MLX 4-bit",
+        "model_path": str(path),
+        "license_notice": LICENSE_NOTICE,
+        "download_bytes": MODEL_BYTES,
+        "platform_supported": supported,
+        "can_install": supported and runtime,
+        "max_input_words": MAX_INPUT_WORDS,
+    }
+
+
+class Cancelled(Exception):
+    pass
+
+
+class Writer:
+    def __init__(self, directory: Path):
+        self.directory = directory / "workers"
+        self.directory.mkdir(mode=0o700, exist_ok=True)
+        self.processes: set[subprocess.Popen] = set()
+        self.lock = threading.RLock()
+
+    def stop(self):
+        with self.lock:
+            for process in list(self.processes):
+                self._terminate(process)
+
+    @staticmethod
+    def _terminate(process):
+        if process.poll() is not None:
+            return
+        try:
+            if os.name == "posix":
+                os.killpg(process.pid, signal.SIGTERM)
+            else:
+                process.terminate()
+            process.wait(timeout=3)
+        except (ProcessLookupError, subprocess.TimeoutExpired):
+            try:
+                process.kill()
+            except ProcessLookupError:
+                pass
+
+    def run_process(self, mode, payload, settings, cancel, progress):
+        with tempfile.TemporaryDirectory(dir=self.directory) as folder:
+            source, output = Path(folder) / "input.json", Path(folder) / "output.json"
+            source.write_text(json.dumps(payload))
+            source.chmod(0o600)
+            env = os.environ.copy()
+            # Child models never inherit API credentials or local HTTP bearer token.
+            for key in list(env):
+                if any(s in key.upper() for s in ("API_KEY", "TOKEN", "SECRET", "PASSWORD")):
+                    env.pop(key, None)
+            env["HF_HUB_DISABLE_IMPLICIT_TOKEN"] = "1"
+            env["HF_HUB_DISABLE_TELEMETRY"] = "1"
+            env["DO_NOT_TRACK"] = "1"
+            env["HF_HUB_OFFLINE"] = "1" if mode == "--worker" else "0"
+            env["PYTHONPATH"] = str(Path(__file__).resolve().parents[1])
+            process = subprocess.Popen(
+                worker_command(mode, source, output, settings.get("python_path", "")),
+                stdout=subprocess.PIPE,
+                stderr=subprocess.DEVNULL,
+                text=True,
+                env=env,
+                start_new_session=os.name == "posix",
+            )
+            with self.lock:
+                self.processes.add(process)
+
+            def read_progress():
+                for line in process.stdout:
+                    try:
+                        event = json.loads(line)
+                        if isinstance(event, dict):
+                            progress(event)
+                    except (ValueError, TypeError):
+                        pass
+
+            reader = threading.Thread(target=read_progress, daemon=True)
+            reader.start()
+            try:
+                deadline = time.monotonic() + (7200 if mode == "--download" else 3600)
+                while process.poll() is None:
+                    if cancel.wait(0.2):
+                        self._terminate(process)
+                        raise Cancelled("Stopped locally; partial model downloads can be resumed.")
+                    if time.monotonic() > deadline:
+                        self._terminate(process)
+                        raise ValueError("The local worker exceeded its time limit.")
+                reader.join(timeout=1)
+                if not output.is_file():
+                    raise ValueError(
+                        "The local worker exited without a result. Check the model path, available memory, and runtime compatibility."
+                    )
+                result = json.loads(output.read_text())
+                if result.get("error"):
+                    raise ValueError(result["error"])
+                if process.returncode:
+                    raise ValueError("The local worker failed; no scan was submitted.")
+                return result
+            finally:
+                with self.lock:
+                    self.processes.discard(process)
+                self._terminate(process)
+
+    def review(self, source, draft, settings, cancel, progress, writer_key=""):
+        if cancel.is_set():
+            raise Cancelled("Stopped before the factual review.")
+        progress({"phase": "reviewing", "message": "Checking this draft against your original before scanning."})
+        prompt = review_prompt(source, draft)
+        if settings["provider"] == "mlx":
+            payload = {"operation": "review", "prompt": prompt, "model_path": settings["model_path"]}
+            return self.run_process("--worker", payload, settings, cancel, progress)
+        try:
+            with httpx.Client(timeout=httpx.Timeout(300, connect=15), follow_redirects=False) as client:
+                response = client.post(
+                    settings["base_url"].rstrip("/") + "/chat/completions",
+                    headers={"Authorization": "Bearer " + writer_key} if writer_key else {},
+                    json={
+                        "model": settings["model_name"],
+                        "messages": [{"role": "user", "content": prompt}],
+                        "temperature": 0,
+                        "max_tokens": 2048,
+                        "enable_thinking": False,
+                        "stream": False,
+                    },
+                )
+                response.raise_for_status()
+                data = response.json()
+                choice = data["choices"][0]
+                return {
+                    "text": choice["message"]["content"],
+                    "finish_reason": choice["finish_reason"],
+                    "model": settings["model_name"],
+                    "usage": data.get("usage"),
+                }
+        except (httpx.HTTPError, KeyError, ValueError, IndexError, TypeError) as exc:
+            raise ValueError(
+                "The configured writer could not complete the factual review; a hosted writing fee may apply."
+            ) from exc
+
+    def generate(self, text, settings, style, instructions, seed, cancel, progress, writer_key=""):
+        payload = {
+            "text": text,
+            "model_path": settings["model_path"],
+            "style": style,
+            "instructions": instructions,
+            "seed": seed,
+        }
+        if settings["provider"] == "mlx":
+            return self.run_process("--worker", payload, settings, cancel, progress)
+        sections = chunks(text)
+        result = []
+        records = []
+        with httpx.Client(timeout=httpx.Timeout(300, connect=15), follow_redirects=False) as client:
+            for i, section in enumerate(sections):
+                if cancel.is_set():
+                    raise Cancelled("Rewrite cancelled.")
+                if section["protected"]:
+                    result.append(section["text"])
+                    records.append(
+                        {
+                            "source": section["text"],
+                            "protected": True,
+                            "reason": section.get("reason", "whitespace"),
+                            "finish_reason": "passthrough",
+                        }
+                    )
+                    continue
+                prompt = system_prompt(style, instructions, section["text"])
+                cap = max(768, min(4096, words(section["text"]) * 4 + 256))
+                progress({"phase": "generating", "message": f"Rewriting chunk {i + 1} of {len(sections)}."})
+                try:
+                    response = client.post(
+                        settings["base_url"].rstrip("/") + "/chat/completions",
+                        headers={"Authorization": "Bearer " + writer_key} if writer_key else {},
+                        json={
+                            "model": settings["model_name"],
+                            "messages": [{"role": "user", "content": prompt + "\n\n" + section["text"]}]
+                            if style == "simple"
+                            else [
+                                {"role": "system", "content": prompt},
+                                {"role": "user", "content": section["text"]},
+                            ],
+                            "temperature": 1.0,
+                            "max_tokens": cap,
+                            "seed": seed + i,
+                            "enable_thinking": False,
+                            "stream": False,
+                        },
+                    )
+                    response.raise_for_status()
+                    data = response.json()
+                    choice = data["choices"][0]
+                    content = choice["message"]["content"]
+                    if not isinstance(content, str):
+                        raise ValueError()
+                except Exception as exc:
+                    raise ValueError(
+                        "The configured writing endpoint failed. Check its connection, model name, and credentials. A hosted request may have incurred writing charges."
+                    ) from exc
+                result.append(content.strip() + "\n\n")
+                records.append(
+                    {
+                        "prompt": prompt,
+                        "source": section["text"],
+                        "prompt_strategy": "single_user_instruction_and_text"
+                        if style == "simple"
+                        else "system_instructions_user_source",
+                        "seed": seed + i,
+                        "finish_reason": choice.get("finish_reason"),
+                        "usage": data.get("usage"),
+                        "request_id": response.headers.get("x-request-id"),
+                    }
+                )
+        return {
+            "text": "".join(result).strip(),
+            "finish_reason": "length" if any(r["finish_reason"] == "length" for r in records) else "stop",
+            "provenance": {
+                "provider": "openai_compatible",
+                "model": settings["model_name"],
+                "base_url": settings["base_url"],
+                "chunks": records,
+                "seed": seed,
+                "style": style,
+            },
+        }
+
+
+def mlx_worker(payload, progress):
+    if payload.get("operation") == "review":
+        return mlx_review(payload)
+
+    import mlx.core as mx
+    from mlx_lm import load, stream_generate
+    from mlx_lm.sample_utils import make_sampler
+
+    sections = chunks(payload["text"])
+    progress({"phase": "loading", "message": "Loading the local model once for all chunks."})
+    model, tokenizer = load(payload["model_path"])
+    records = []
+    result = []
+    for i, section in enumerate(sections):
+        if section["protected"]:
+            result.append(section["text"])
+            records.append(
+                {
+                    "source": section["text"],
+                    "protected": True,
+                    "reason": section.get("reason", "whitespace"),
+                    "finish_reason": "passthrough",
+                }
+            )
+            continue
+        prompt = system_prompt(payload["style"], payload["instructions"], section["text"])
+        seed = payload["seed"] + i
+        mx.random.seed(seed)
+        separator = "\n\n" if payload["style"] == "simple" else "\n\nSource text:\n\n"
+        messages = [{"role": "user", "content": prompt + separator + section["text"]}]
+        formatted = tokenizer.apply_chat_template(
+            messages, tokenize=False, add_generation_prompt=True, enable_thinking=False
+        )
+        cap = max(768, min(4096, words(section["text"]) * 4 + 256))
+        pieces = []
+        last = None
+        progress(
+            {
+                "phase": "generating",
+                "message": f"Rewriting chunk {i + 1} of {len(sections)}.",
+                "chunk": i + 1,
+                "chunks": len(sections),
+            }
+        )
+        started = time.monotonic()
+        for part in stream_generate(
+            model, tokenizer, prompt=formatted, max_tokens=cap, sampler=make_sampler(temp=1.0, top_p=0.95, top_k=20)
+        ):
+            pieces.append(part.text)
+            last = part
+        result.append("".join(pieces).strip() + "\n\n")
+        records.append(
+            {
+                "prompt": messages[0]["content"],
+                "source": section["text"],
+                "prompt_strategy": "single_user_instructions_then_source",
+                "seed": seed,
+                "max_tokens": cap,
+                "finish_reason": getattr(last, "finish_reason", None),
+                "generation_tokens": getattr(last, "generation_tokens", None),
+                "seconds": round(time.monotonic() - started, 3),
+            }
+        )
+    return {
+        "text": "".join(result).strip(),
+        "finish_reason": "length" if any(r["finish_reason"] == "length" for r in records) else "stop",
+        "provenance": {
+            "provider": "mlx",
+            "model": MODEL_REPO,
+            "revision": None,
+            "recommended_revision": MODEL_REVISION,
+            "checkpoint_verified": False,
+            "selected_path": payload["model_path"],
+            "identity_note": "Selected local bytes have not been verified by this generation process. The recommended revision is not an assertion about this path.",
+            "seed": payload["seed"],
+            "style": payload["style"],
+            "preservation_note": "Headings and fenced code pass through unchanged. Prose, including cited paragraphs, is rewritten with literal-preservation constraints; factual review is still required.",
+            "chunks": records,
+        },
+    }

@@ -1,0 +1,68 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="color-scheme" content="light dark"><title>Open arche-writer</title>
+<style>
+:root { font: 17px/1.55 Inter, system-ui, sans-serif; color-scheme: light dark }
+body { max-width: 46rem; margin: 0 auto; padding: clamp(1.4rem, 5vw, 4rem) 1.3rem }
+h1, h2 { line-height: 1.18; letter-spacing: -.025em }
+h1 { margin: 0 0 .6rem; font-size: clamp(2rem, 4vw, 2.7rem) }
+h2 { font-size: 1.3rem; margin-top: 2.1rem }
+details { border-block-start: 1px solid #9dabb8; padding: .8rem 0 }
+summary { cursor: pointer; font-weight: 650 }
+p { max-width: 64ch; margin: .6rem 0 1rem }
+a { color: #174bb1; text-underline-offset: .15em }
+a:focus-visible, summary:focus-visible { outline: 3px solid #5186ff; outline-offset: 4px }
+@media(prefers-color-scheme:dark) { a { color: #a5c6ff } }
+ul, ol { padding-left: 1.45rem }
+li { margin: .3rem 0 }
+</style>
+</head>
+<body>
+<main>
+<h1>Open arche-writer</h1>
+<p>Unzip the sharing kit and choose your device. Once the app opens, <a href="#rewrite">rewrite your first document with Pangram</a>.</p>
+<details id="mac"><summary>Mac with an Apple chip</summary>
+<p>This build runs on a Mac with an M-series chip and macOS 26.2 or later. On a school or work-managed Mac, ask IT for the approved installation method. Apple hasn’t notarized this build.</p>
+<p><a href="Packages/arche-writer-VERSION-mac-arm64.dmg">Mac installer</a></p>
+<ol><li>On your personal Mac, open the installer and drag <strong>arche-writer</strong> to <strong>Applications</strong>. Double-click the app there. Once it opens, go to <a href="#rewrite">your first rewrite</a>.</li>
+<li>If macOS says it can’t verify the developer or check the app for malicious software, close the alert. Take the next step only if you trust the installer and the person who sent it.</li>
+<li>Open <strong>System Settings → Privacy &amp; Security</strong>. Scroll to <strong>Security</strong>, find <strong>arche-writer</strong> and click <strong>Open Anyway</strong>. Confirm <strong>Open</strong> when prompted. This grants an exception for this app.</li></ol>
+<p>If macOS says the app is damaged or will damage your computer, stop and tell the sender. <a href="https://support.apple.com/en-us/102445">Apple’s guide to app alerts</a></p>
+</details>
+<details id="windows"><summary>Windows on an Intel or AMD computer</summary>
+<p><a href="Packages/arche-writer-VERSION-windows-x64.zip">Windows app ZIP</a></p>
+<ol><li>Choose <strong>Extract All</strong> on the Windows ZIP.</li>
+<li>In the extracted folder, double-click <strong>Open arche-writer.cmd</strong>. The app opens in your default browser.</li>
+<li>Keep the launcher window open while you work. Close it when you finish.</li></ol>
+</details>
+<details id="linux"><summary>Chromebook or Debian Linux</summary>
+<p>On a Chromebook, the Linux development environment must be enabled. School-managed devices may restrict Linux. <a href="https://support.google.com/chromebook/answer/9145439">Google’s Linux setup guide</a></p>
+<p>Choose the package for your processor. On a Chromebook, open the <strong>Diagnostics</strong> app to see the CPU.</p>
+<ul>
+<li><a id="amd64" href="Packages/arche-writer-VERSION-Linux-amd64.deb">Intel or AMD package</a></li>
+<li><a id="arm64" href="Packages/arche-writer-VERSION-Linux-arm64.deb">ARM package, including MediaTek and Qualcomm</a></li></ul>
+<p>Open the .deb package in Files and choose <strong>Install</strong>. In your app launcher, open <strong>arche-writer</strong>. Leave the launcher window open while using the browser workspace.</p>
+</details>
+<h2 id="rewrite">Your first rewrite with Pangram</h2>
+<ol>
+<li>Paste your passage or choose <strong>Upload a file</strong>. Leave <strong>Rewrite until Human</strong> selected.</li>
+<li>Sign in to Pangram and copy your <a href="https://www.pangram.com/apikey">API key</a>. Paste it under <strong>Connect Pangram</strong> and click <strong>Connect key</strong>.</li>
+<li>If asked for a writer, choose <strong>Use Hemmingway online</strong> and enter your <a href="https://hemmingway.io/platform/#keys">Hemmingway key</a>. Online writing is billed separately. On a supported Mac, <strong>Download for this Mac</strong> offers a 15.2 GB local writer for noncommercial use.</li>
+<li>Set your <strong>Maximum scan budget</strong>. Click <strong>Review cost</strong> to see how many Pangram checks fit, then approve the amount shown to start.</li>
+<li>Pangram checks the original first, then eligible rewrites. The app stops at a <strong>Human</strong> label or a limit and shows the best scored version.</li>
+<li>Choose <strong>Compare with original</strong> to review a rewrite. Click <strong>Download Word</strong> on the version you want.</li>
+</ol>
+<h2>Check a document once</h2>
+<p>Choose <strong>Change action → Check</strong>, connect your Pangram key, review the cost, and approve. This runs one check without a writer.</p>
+</main>
+<script>
+const agent = navigator.userAgent;
+const section = /CrOS/.test(agent) ? "linux" : /Windows/.test(agent) ? "windows" :
+  /Macintosh/.test(agent) && navigator.maxTouchPoints < 2 ? "mac" :
+  /Linux/.test(agent) && !/Android/.test(agent) ? "linux" : "";
+if (section) document.getElementById(section).open = true;
+</script>
+</body>
+</html>

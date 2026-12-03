@@ -1,0 +1,33 @@
+When people talk about a SQL database they usually mean a relational database, like PostgreSQL or MySQL. These databases store data in a set of tables that consist of rows and columns. You define the structure of your data by specifying columns, data types and constraints in a schema.
+
+Primary keys uniquely identify records in a table. Foreign keys relate them to records in other tables. For example, you might have a table of students, a table of courses and a table of student enrollments (student id, course id) and use a join to query which courses each student enrolled in.
+
+Conceptually, these databases store data in a relational model using relations and rules that can serve a wide range of queries. In practice, you usually specify what data you want using SQL and let the database work out how to fetch it.
+
+Examples of NoSQL databases include document databases (e.g. MongoDB), key/value pair stores (e.g. Redis), wide column databases (e.g. Cassandra) and graph databases. Each stores data in a different format with different strengths and weaknesses.
+
+In MongoDB you might store the student’s info and enrolments together in a nested document, whereas a graph database would have students and courses as separate nodes with the enrolments being links from one to the other.
+
+Many of these databases also allow you to store different fields for each piece of data. This means that your database may be more flexible and resilient if you change the way your application stores data in the future, but even a flexible schema should still be designed carefully and validated appropriately.
+
+Conceptually these databases usually store the data in a form that is optimized for a specific way of doing operations (e.g. querying by key, accessing a document, traversing relationships). This may mean storing the same information more than once to make common read operations easier and faster.
+
+Query flexibility, consistency, transactions, scaling
+
+A big difference between relational and other databases is how flexible your queries can be. Relational databases offer the ability to do multiple joins, which is useful when different parts of the application need to relate pieces of data in different ways.
+
+Relational databases also have the ability to apply rules to enforce data integrity that the database is responsible for checking, and the validation options in other databases vary.
+
+Relational databases also often support transactions which follow ACID principles. A transaction can contain multiple changes to multiple pieces of data (e.g. update two records and add one) which will succeed or fail as a unit, and provide guarantees around whether the effects of the transaction will be seen by subsequent operations.
+
+NoSQL systems vary a lot in what they support and how they do it. Some optimize for fast reads based on a key, others for availability when distributed across many servers, others for flexible documents. Graph databases often optimize for traversing relationships.
+
+These are tendencies rather than absolutes. Relational databases can scale across multiple servers and many NoSQL databases support strong consistency and transactions in addition to other strengths.
+
+You will choose your database according to:
+
+What types of relations do the pieces of data that you want to store have?
+
+What types of queries are needed for your application?
+
+What guarantees do you want to enforce on how that data changes and queries behave over time?

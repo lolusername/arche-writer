@@ -1,0 +1,305 @@
+{
+  "immutable_original": "examples/secularism-and-science-original.txt",
+  "immutable_original_sha256": "0bd06d212647ff4b49532ac28f7d81259aa068188a49cd380a027f8bd6bf3b96",
+  "authorization_usd": "4.00",
+  "earlier_spend_included_usd": "0.00",
+  "observed_new_total_usd": "2.15",
+  "routes": [
+    {
+      "route": "automatic",
+      "starting_file": "examples/retest/secularism-followup/rewrite-02.txt",
+      "starting_sha256": "65adb5b5d6cb8f4cf341d475bc0432ccc07662f659806957a4152afa52c41282",
+      "immutable_original_sha256": "0bd06d212647ff4b49532ac28f7d81259aa068188a49cd380a027f8bd6bf3b96",
+      "starting_provenance": "Previous fully automatic on-device arche-writer 0.1.9 rewrite and source repairs",
+      "historical_receipt_at": "2026-12-03T01:48:01.518621+00:00",
+      "historical_detector_version": "4.1",
+      "historical_model_selector": "pangram-4",
+      "historical_label": "Mixed",
+      "historical_fraction_human": 0.2884584665298462,
+      "historical_fraction_ai_assisted": 2.5014706119220398e-27,
+      "historical_fraction_ai": 0.7115415334701538,
+      "new_paid_checks": 1,
+      "new_spend_usd": "0.55"
+    },
+    {
+      "route": "original",
+      "starting_file": "examples/secularism-and-science-original.txt",
+      "starting_sha256": "0bd06d212647ff4b49532ac28f7d81259aa068188a49cd380a027f8bd6bf3b96",
+      "immutable_original_sha256": "0bd06d212647ff4b49532ac28f7d81259aa068188a49cd380a027f8bd6bf3b96",
+      "starting_provenance": "Complete original passage",
+      "historical_receipt_at": "2026-11-30T19:16:35.744-05:00",
+      "historical_detector_version": "4.1",
+      "historical_model_selector": "pangram-4",
+      "historical_label": "AI",
+      "historical_fraction_human": 0.08347126841545105,
+      "historical_fraction_ai_assisted": 1.1949193743425124e-37,
+      "historical_fraction_ai": 0.9165287017822266,
+      "new_paid_checks": 0,
+      "new_spend_usd": "0.00"
+    },
+    {
+      "route": "mixed",
+      "starting_file": "examples/retest/secularism-and-science-editorial-parent.txt",
+      "starting_sha256": "dd73ff3d8ad1f40bd4b099563456dd861d3057fce3cb9e6ae9abd693f055e01d",
+      "immutable_original_sha256": "0bd06d212647ff4b49532ac28f7d81259aa068188a49cd380a027f8bd6bf3b96",
+      "starting_provenance": "Historical November rewrite by local Hemmingway with Codex-assisted editorial revision",
+      "historical_receipt_at": "2026-11-30T19:27:49.928-05:00",
+      "historical_detector_version": "4.1",
+      "historical_model_selector": "pangram-4",
+      "historical_label": "Mixed",
+      "historical_fraction_human": 0.8747655153274536,
+      "historical_fraction_ai_assisted": 2.9291516014157243e-31,
+      "historical_fraction_ai": 0.1252344846725464,
+      "new_paid_checks": 1,
+      "new_spend_usd": "0.55"
+    },
+    {
+      "route": "plain-history",
+      "starting_file": "examples/retest/local-editorial/historical-winner-plain.txt",
+      "starting_sha256": "e5f31eb5158aa8797981f6687cb96711330994650e8b34f022b9771db4aec812",
+      "original_upload": "examples/retest/local-editorial/mixed-01.txt",
+      "original_upload_sha256": "d98ee902abd9111561a754de8e33c09c9d9d366c399707cf457840276a0a0e93",
+      "historical_label": "Human",
+      "historical_fraction_human": 0.9683087468147278,
+      "starting_provenance": "Earlier 96.83% Human draft descended from an historical Codex-assisted edit. This separate check only changed formatting.",
+      "new_paid_checks": 1,
+      "new_spend_usd": "0.55"
+    },
+    {
+      "route": "plain",
+      "starting_file": "examples/retest/local-editorial/plain-starting-text.txt",
+      "starting_sha256": "2db02b229d76f9ed083fce78c2792606109db430530a6c717906f0a3ca9305cf",
+      "original_upload": "examples/secularism-and-science-original.txt",
+      "original_upload_sha256": "0bd06d212647ff4b49532ac28f7d81259aa068188a49cd380a027f8bd6bf3b96",
+      "app_word_count": 967,
+      "starting_provenance": "Visible prose produced by the updated app from an HTTP import of the full historical .txt upload. No earlier formatted receipt was transferred.",
+      "new_paid_checks": 1,
+      "new_spend_usd": "0.50"
+    }
+  ],
+  "scans": [
+    {
+      "file": "examples/retest/local-editorial/mixed-01.txt",
+      "route": "mixed",
+      "sha256": "d98ee902abd9111561a754de8e33c09c9d9d366c399707cf457840276a0a0e93",
+      "app_word_count": 1141,
+      "app_scan_saved_at": "2026-12-03T05:52:19.713005+00:00",
+      "app_action": "rewrite_scan",
+      "job_generation_attempt": 2,
+      "starting_text_sha256": "dd73ff3d8ad1f40bd4b099563456dd861d3057fce3cb9e6ae9abd693f055e01d",
+      "model_selector": "pangram-4",
+      "detector_version": "4.1",
+      "label": "Human",
+      "fraction_human": 0.9683087468147278,
+      "fraction_ai_assisted": 2.0858975351047628e-29,
+      "fraction_ai": 0.03169125318527222,
+      "observed_charge_usd": "0.55",
+      "generation_code": {
+        "checkout_commit_at_launch": "611031f5f466f40cac66b23da8081f3348d89cdd",
+        "backend_matches_checkout_commit": false,
+        "verified_backend_commit": null,
+        "backend_inventory_sha256": "9cc6e8b2c667c420ccbb31619fc7cf7458c94fe0856939ffbce3b549e20295c2",
+        "backend_inventory_hash_method": "SHA-256 of a UTF-8 compact JSON object of backend module filenames and their file SHA-256 hashes, sorted by filename."
+      },
+      "factual_review": {
+        "verification_method": "writer",
+        "reference_sha256": "0bd06d212647ff4b49532ac28f7d81259aa068188a49cd380a027f8bd6bf3b96",
+        "draft_sha256": "d98ee902abd9111561a754de8e33c09c9d9d366c399707cf457840276a0a0e93",
+        "decision": "keep",
+        "passage_check_batches": [
+          {
+            "status": "inconclusive",
+            "saved_source_comparisons": 0
+          },
+          {
+            "status": "source_evidence_recorded",
+            "saved_source_comparisons": 7
+          },
+          {
+            "status": "inconclusive",
+            "saved_source_comparisons": 0
+          },
+          {
+            "status": "source_evidence_recorded",
+            "saved_source_comparisons": 7
+          },
+          {
+            "status": "source_evidence_recorded",
+            "saved_source_comparisons": 3
+          }
+        ],
+        "warnings": [
+          "Literal checks are not semantic verification. Review the complete rewrite and diff.",
+          "Source review inconclusive. The source check did not cover each changed passage. Compare this draft with your original.",
+          "Headings and code blocks pass through unchanged. Prose, including cited paragraphs, is rewritten with literal-preservation constraints; factual review is still required."
+        ]
+      },
+      "source_to_scored_version": [
+        {
+          "kind": "original",
+          "sha256": "0bd06d212647ff4b49532ac28f7d81259aa068188a49cd380a027f8bd6bf3b96"
+        },
+        {
+          "kind": "rewrite",
+          "sha256": "dd73ff3d8ad1f40bd4b099563456dd861d3057fce3cb9e6ae9abd693f055e01d",
+          "strategy": "import_historical_codex_assisted_edit",
+          "provider": "historical local Hemmingway with Codex-assisted editorial revision",
+          "historical_record": "text-2-reviewed-4",
+          "historical_immediate_parent": "text-2-tail-raw-4",
+          "lineage_note": "Represented as a descendant of the immutable original; intermediate November drafts were not recreated."
+        },
+        {
+          "kind": "rewrite",
+          "sha256": "d98ee902abd9111561a754de8e33c09c9d9d366c399707cf457840276a0a0e93",
+          "strategy": "case_first",
+          "style": "case_first",
+          "seed": 419,
+          "automatic_seed": 419,
+          "provider": "mlx",
+          "model": "cowWhySo/Hemmingway-1.5-MLX-4bit",
+          "review_source_sha256": "0bd06d212647ff4b49532ac28f7d81259aa068188a49cd380a027f8bd6bf3b96"
+        }
+      ]
+    },
+    {
+      "file": "examples/retest/local-editorial/automatic-01.txt",
+      "route": "automatic",
+      "sha256": "ecaf91376303a2f8ad816cd558ce7d3851f054290da5aecb18e92d00412a9691",
+      "app_word_count": 1177,
+      "app_scan_saved_at": "2026-12-03T06:06:22.561750+00:00",
+      "app_action": "rewrite_scan",
+      "job_generation_attempt": 1,
+      "starting_text_sha256": "65adb5b5d6cb8f4cf341d475bc0432ccc07662f659806957a4152afa52c41282",
+      "model_selector": "pangram-4",
+      "detector_version": "4.1",
+      "label": "Mixed",
+      "fraction_human": 0.4651482105255127,
+      "fraction_ai_assisted": 2.50262347358675e-27,
+      "fraction_ai": 0.5348517894744873,
+      "observed_charge_usd": "0.55",
+      "generation_code": {
+        "checkout_commit_at_launch": "d5776f6efb23fda459384f74aabb166a4e2d8d79",
+        "backend_matches_checkout_commit": true,
+        "verified_backend_commit": "688fd907f0d3084ff05d3a0290aba641eb8edc31",
+        "backend_inventory_sha256": "3f253a4016de8f2e6c6f8a32f89b35b6e2aa56f5a092bc65769980bf8ec58d96",
+        "backend_inventory_hash_method": "SHA-256 of a UTF-8 compact JSON object of backend module filenames and their file SHA-256 hashes, sorted by filename."
+      },
+      "factual_review": {
+        "verification_method": "changed_paragraphs_and_exact_parent_scope",
+        "reference_sha256": "0bd06d212647ff4b49532ac28f7d81259aa068188a49cd380a027f8bd6bf3b96",
+        "draft_sha256": "ecaf91376303a2f8ad816cd558ce7d3851f054290da5aecb18e92d00412a9691",
+        "decision": "repair",
+        "passage_check_batches": [],
+        "warnings": [
+          "Literal checks are not semantic verification. Review the complete rewrite and diff.",
+          "Headings and code blocks pass through unchanged. Prose, including cited paragraphs, is rewritten with literal-preservation constraints; factual review is still required."
+        ]
+      },
+      "source_to_scored_version": [
+        {
+          "kind": "original",
+          "sha256": "0bd06d212647ff4b49532ac28f7d81259aa068188a49cd380a027f8bd6bf3b96"
+        },
+        {
+          "kind": "rewrite",
+          "sha256": "0fa98d17268f065e2e65d851b6c0c2dfa83291370a14aac5517f82ef5791b886",
+          "strategy": "full",
+          "style": "simple",
+          "seed": 421,
+          "automatic_seed": 421,
+          "provider": "mlx",
+          "model": "cowWhySo/Hemmingway-1.5-MLX-4bit",
+          "archived_automatic_version_sha256": "0fa98d17268f065e2e65d851b6c0c2dfa83291370a14aac5517f82ef5791b886"
+        },
+        {
+          "kind": "rewrite",
+          "sha256": "aa759b9f9cff6d45565c2b1e3d87e3f29218612ff3c719de53563b69663a29f1",
+          "strategy": "source_repair",
+          "archived_automatic_version_sha256": "aa759b9f9cff6d45565c2b1e3d87e3f29218612ff3c719de53563b69663a29f1"
+        },
+        {
+          "kind": "rewrite",
+          "sha256": "65adb5b5d6cb8f4cf341d475bc0432ccc07662f659806957a4152afa52c41282",
+          "strategy": "source_repair",
+          "archived_automatic_version_sha256": "65adb5b5d6cb8f4cf341d475bc0432ccc07662f659806957a4152afa52c41282"
+        },
+        {
+          "kind": "rewrite",
+          "sha256": "ecaf91376303a2f8ad816cd558ce7d3851f054290da5aecb18e92d00412a9691",
+          "strategy": "flagged_editorial",
+          "style": "case_first",
+          "seed": 420,
+          "automatic_seed": 420,
+          "provider": "mlx",
+          "model": "cowWhySo/Hemmingway-1.5-MLX-4bit",
+          "review_source_sha256": "0bd06d212647ff4b49532ac28f7d81259aa068188a49cd380a027f8bd6bf3b96"
+        }
+      ]
+    },
+    {
+      "route": "plain",
+      "file": "examples/retest/local-editorial/plain-starting-text.txt",
+      "sha256": "2db02b229d76f9ed083fce78c2792606109db430530a6c717906f0a3ca9305cf",
+      "app_word_count": 967,
+      "app_scan_saved_at": "2026-12-03T06:13:31.545850+00:00",
+      "app_action": "scan",
+      "generation_attempt": null,
+      "app_working_original_sha256": "2db02b229d76f9ed083fce78c2792606109db430530a6c717906f0a3ca9305cf",
+      "raw_upload_sha256": "0bd06d212647ff4b49532ac28f7d81259aa068188a49cd380a027f8bd6bf3b96",
+      "model_selector": "pangram-4",
+      "detector_version": "4.1",
+      "label": "AI",
+      "fraction_human": 6.185527017240471e-28,
+      "fraction_ai_assisted": 1.9716269393050176e-42,
+      "fraction_ai": 1.0,
+      "observed_charge_usd": "0.50",
+      "generation_code": {
+        "checkout_commit_at_launch": "72db594db92e4d2d7357cdb3e989a84a5e88d5aa",
+        "backend_matches_checkout_commit": false,
+        "verified_backend_commit": null,
+        "backend_inventory_sha256": "9bb6ffe369b74799eb4d0e514b7933ce206f65efa126ca6ee2c5cd7b0a382449",
+        "backend_inventory_hash_method": "SHA-256 of a UTF-8 compact JSON object of backend module filenames and their file SHA-256 hashes, sorted by filename."
+      },
+      "factual_review": null,
+      "source_to_scored_version": [
+        {
+          "kind": "original",
+          "sha256": "2db02b229d76f9ed083fce78c2792606109db430530a6c717906f0a3ca9305cf"
+        }
+      ]
+    },
+    {
+      "route": "plain-history",
+      "file": "examples/retest/local-editorial/historical-winner-plain.txt",
+      "sha256": "e5f31eb5158aa8797981f6687cb96711330994650e8b34f022b9771db4aec812",
+      "app_word_count": 1053,
+      "app_scan_saved_at": "2026-12-03T06:38:14.732402+00:00",
+      "app_action": "scan",
+      "generation_attempt": null,
+      "original_upload_sha256": "d98ee902abd9111561a754de8e33c09c9d9d366c399707cf457840276a0a0e93",
+      "model_selector": "pangram-4",
+      "detector_version": "4.1",
+      "label": "Human",
+      "fraction_human": 0.9372610449790955,
+      "fraction_ai_assisted": 3.0521955442859407e-18,
+      "fraction_ai": 0.06273897737264633,
+      "observed_charge_usd": "0.55",
+      "generation_code": {
+        "checkout_commit_at_launch": "8c03376be5f68bd9af61201448fb40c7351fa9b2",
+        "backend_matches_checkout_commit": true,
+        "verified_backend_commit": "8c03376be5f68bd9af61201448fb40c7351fa9b2",
+        "backend_inventory_sha256": "6ac2a3e2c17c6f65d3b479b45175782533918f7cc49643618c568aca9cf6ea7f",
+        "backend_inventory_hash_method": "SHA-256 of a UTF-8 compact JSON object of backend module filenames and their file SHA-256 hashes, sorted by filename."
+      },
+      "factual_review": null,
+      "source_to_scored_version": [
+        {
+          "kind": "original",
+          "sha256": "e5f31eb5158aa8797981f6687cb96711330994650e8b34f022b9771db4aec812"
+        }
+      ],
+      "input_method": "Formatting-only Check on the visible text of the older 96.83% rewrite. No new words were generated."
+    }
+  ],
+  "unspent_usd": "1.85"
+}

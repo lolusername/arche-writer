@@ -1,0 +1,138 @@
+{
+  "file": "examples/final-test/secularism-essay.txt",
+  "sha256": "e5f31eb5158aa8797981f6687cb96711330994650e8b34f022b9771db4aec812",
+  "app_word_count": 1053,
+  "app_scan_saved_at": "2026-12-03T06:38:14.732402+00:00",
+  "app_action": "scan",
+  "model_selector": "pangram-4",
+  "detector_version": "4.1",
+  "label": "Human",
+  "fraction_human": 0.9372610449790955,
+  "fraction_ai_assisted": 3.0521955442859407e-18,
+  "fraction_ai": 0.06273897737264633,
+  "observed_charge_usd": "0.55",
+  "provider_response": {
+    "stage": "STAGE_SUCCESS",
+    "text": "Suppose 21st century scientific investigation discovered that a specific form of surveillance reduced the amount of crime in a society. Philosophy could address questions such as: Are the results of this study good enough to justify the causal conclusion that surveillance causes less crime? Are the concepts of “crime” and “safety” used in the study the right ones? Are the benefits of less crime worth the cost of reduced privacy? The first of these questions will be closely involved with scientific evidence. The others will call for philosophical (conceptual and ethical) argument which does not presuppose any shared religious commitments in a secular society. Although scientific research evidence will play an important part in the decision, so will philosophy in scrutinising the reasoning, principles and values by which this evidence is interpreted as justification for action.\nAs philosophy grew more independent of religious institutions, philosophers could argue for a claim without appealing to religious authority. The success of the sciences made philosophers insist on more evidence, more precise concepts, and better explanations. It also changed the questions they studied and how universities divided up the work. How closely philosophy should mirror the sciences has been a point of contention since the Enlightenment.\nSecularism and secularization are about where religion ought to be in institutions and public discourse. They have nothing necessary to do with atheism (though secularists may be atheists). Different sciences use different combinations of observation, modeling, experimentation, testing, and so on. Formal sciences like mathematical logic are about what conclusions can be drawn from stated assumptions. But it’s a mistake to think that because a proof is valid, its assumptions must be true descriptions of reality. plato.stanford.edu\nPhilosophy was practised in medieval European universities closely associated with Christianity. Logic and argument were central, and philosophers disagreed about what reason could establish and what depended on revelation. Islamic and Jewish philosophers helped develop these debates through their own arguments as well as through their translations and commentaries. Modern secularization changed the institutions where philosophers worked and which grounds they could appeal to. Rigorous philosophical argument was nothing new. This particular history concerns European universities and their successors. plato.stanford.edu\nMathematical physics, as developed during the Scientific Revolution and Enlightenment, offered a powerful example of what an explanation could accomplish. Newton showed that a few mathematical principles could explain a wide variety of apparently unrelated phenomena. Philosophers looked for systematic principles of perception, thought, and human action and questioned unsupported speculation about these matters. Newton himself was religious. Scientific development and secularization had overlapping histories and proceeded at different rates. plato.stanford.edu\nThe triumph of science provided the impetus for philosophers to probe the limits of human knowledge. David Hume analyzed how experience provides the basis for beliefs about cause and effect. His analysis sharpened the problem of using our observations of the past to anticipate future events. Kant investigated what experience and scientific knowledge assume. An experiment can give us new observations, but what justifies the reasoning that takes us from observations to knowledge? That was the question Hume and Kant raised. plato.stanford.edu\nAnother challenge for ethics comes from the secularization of society. If we do not assume that the members of society accept the authority of any particular religion, how are our obligations justified? Philosophers have appealed to reason, human interests, sentiment, autonomy and social cooperation. David Hume challenged philosophers to account for the leap from how people behave (is) to what they ought to do (ought). For example, the existence of competition does not establish that society should maximize competition. That conclusion requires an argument to the effect that the benefits of increased competition are worth its costs. davidhume.org\nThe influence of science on philosophy was especially apparent in parts of the early analytic movement. Frege and Bertrand Russell used mathematical logic to lay out the structure of arguments whose ordinary wording left room for more than one interpretation. Russell explicitly advocated logical analysis as a way to get more objective, scientific results in philosophy. It gave other researchers a way to check the definitions, premises and inferences for themselves. Using symbolic logic entails neither atheism nor empiricism. The same tools can be applied to arguments about God, mathematics, morality or physical reality. Wikisource, the free online library\nLogical Positivism – The relationship between philosophy and science was further developed in the twentieth century by the logical positivists (especially the Vienna Circle in the 1920s and 1930s) with their programme for unifying empirical science with logical analysis and challenging the significance of traditional metaphysics. For example, in certain influential formulations, a supposed factual statement had to have an identifiable relation to experience to have cognitive content. Logic and mathematics were granted a different status (as formal systems without specific empirical content). On this view, some theological and metaphysical statements failed even to express a factual claim that could be true or false. This is a philosophical (rather than a scientific) proposal about the conditions of possible knowledge. This programme took several different forms, which were debated and revised, including by its originators. Ryan's philosophy reading list\nChanges in the academic organisation of learning have also been reflected in the development of philosophy. Questions which used to be studied in philosophy and other disciplines were taken up by specialised research fields like psychology and sociology, from the 19th to early 20th century and onwards in universities. What work was left for philosophy as a professional activity? So in addition to philosophical commitment to science there was an institutional trend to specialisation in research areas and disciplinary identities. The Cambridge History of Science\nPhilosophies of various kinds emerged in reaction to this new conception of the role of philosophy. Naturalists, in particular, stressed the need for close co-operation with empirical studies. Thus a philosophy of knowledge would take seriously the findings of psychological research on perception, inference and error. Other philosophers argued for forms of inquiry that could not be subsumed straightforwardly into empirical science. Husserl's phenomenological inquiry was concerned with how things appear in experience and how they come to have meaning there. He argued that the abstractions of science could obscure the experience of the world on which scientific observation depended. These are alternative conceptions of philosophical rigour and its responsibilities. plato.stanford.edu",
+    "version": "4.1",
+    "prediction": "We believe this text is mainly human-written, with some AI content.",
+    "prediction_short": "Human",
+    "fraction_ai": 0.06273897737264633,
+    "fraction_ai_assisted": 3.0521955442859407e-18,
+    "fraction_human": 0.9372610449790955,
+    "headline": "Mostly Human Written",
+    "num_ai_segments": 3,
+    "num_ai_assisted_segments": 0,
+    "num_human_segments": 3,
+    "windows": [
+      {
+        "text": "Suppose 21st century scientific investigation discovered that a specific form of surveillance reduced the amount of crime in a society. Philosophy could address questions such as: Are the results of this study good enough to justify the causal conclusion that surveillance causes less crime? Are the concepts of “crime” and “safety” used in the study the right ones? Are the benefits of less crime worth the cost of reduced privacy? The first of these questions will be closely involved with scientific evidence. The others will call for philosophical (conceptual and ethical) argument which does not presuppose any shared religious commitments in a secular society. Although scientific research evidence will play an important part in the decision, so will philosophy in scrutinising the reasoning, principles and values by which this evidence is interpreted as justification for action.\nAs philosophy grew more independent of religious institutions, philosophers could argue for a claim without appealing to religious authority. The success of the sciences made philosophers insist on more evidence, more precise concepts, and better explanations. It also changed the questions they studied and how universities divided up the work. How closely philosophy should mirror the sciences has been a point of contention since the Enlightenment.\nSecularism and secularization are about where religion ought to be in institutions and public discourse. They have nothing necessary to do with atheism (though secularists may be atheists). Different sciences use different combinations of observation, modeling, experimentation, testing, and so on. Formal sciences like mathematical logic are about what conclusions can be drawn from stated assumptions. But it’s a mistake to think that because a proof is valid, its assumptions must be true descriptions of reality. plato.stanford.edu\nPhilosophy was practised in medieval European universities closely associated with Christianity. Logic and argument were central, and philosophers disagreed about what reason could establish and what depended on revelation. Islamic and Jewish philosophers helped develop these debates through their own arguments as well as through their translations and commentaries. Modern secularization changed the institutions where philosophers worked and which grounds they could appeal to. Rigorous philosophical argument was nothing new. This particular history concerns European universities and their successors. plato.stanford.edu\nMathematical physics, as developed during the Scientific Revolution and Enlightenment, offered a powerful example of what an explanation could accomplish. Newton showed that a few mathematical principles could explain a wide variety of apparently unrelated phenomena. Philosophers looked for systematic principles of perception, thought, and human action and questioned unsupported speculation about these matters. Newton himself was religious. Scientific development and secularization had overlapping histories and proceeded at different rates. plato.stanford.edu\nThe triumph of science provided the impetus for philosophers to probe the limits of human knowledge. David Hume analyzed how experience provides the basis for beliefs about cause and effect. His analysis sharpened the problem of using our observations of the past to anticipate future events. Kant investigated what experience and scientific knowledge assume. An experiment can give us new observations, but what justifies the reasoning that takes us from observations to knowledge? That was the question Hume and Kant raised. plato.stanford.edu\nAnother challenge for ethics comes from the secularization of society. If we do not assume that the members of society accept the authority of any particular religion, how are our obligations justified? Philosophers have appealed to reason, human interests, sentiment, autonomy and social cooperation. David Hume challenged philosophers to account for the leap from how people behave (is) to what they ought to do (ought). For example, the existence of competition does not establish that society should maximize competition. That conclusion requires an argument to the effect that the benefits of increased competition are worth its costs. davidhume.org\nThe influence of science on philosophy was especially apparent in parts of the early analytic movement. Frege and Bertrand Russell used mathematical logic to lay out the structure of arguments whose ordinary wording left room for more than one interpretation. Russell explicitly advocated logical analysis as a way to get more objective, scientific results in philosophy. It gave other researchers a way to check the definitions, premises and inferences for themselves. Using symbolic logic entails neither atheism nor empiricism. The same tools can be applied to arguments about God, mathematics, morality or physical reality. Wikisource, the free online library\nLogical Positivism – The relationship between philosophy and science was further developed in the twentieth century by the logical positivists (especially the Vienna Circle in the 1920s and 1930s) with their programme for unifying empirical science with logical analysis and challenging the significance of traditional metaphysics. For example, in certain influential formulations, a supposed factual statement had to have an identifiable relation to experience to have cognitive content. Logic and mathematics were granted a different status (as formal systems without specific empirical content). On this view, some theological and metaphysical statements failed even to express a factual claim that could be true or false. This is a philosophical (rather than a scientific) proposal about the conditions of possible knowledge. This programme took several different forms, which were debated and revised, including by its originators. Ryan's philosophy reading list\nChanges in the academic organisation of learning have also been reflected in the development of philosophy. Questions which used to be studied in philosophy and other disciplines were taken up by specialised research fields like psychology and sociology, from the 19th to early 20th century and onwards in universities. What work was left for philosophy as a professional activity? So in addition to philosophical commitment to science there was an institutional trend to specialisation in research areas and disciplinary identities. The Cambridge History of Science\nPhilosophies of various kinds emerged in reaction to this new conception of the role of philosophy. Naturalists, in particular, stressed the need for close co-operation with empirical studies.",
+        "label": "Human Written",
+        "ai_assistance_score": 1.0476910406328732e-18,
+        "confidence": "High",
+        "start_index": 0,
+        "end_index": 6662,
+        "word_count": 971,
+        "token_length": 1151,
+        "is_humanized": false,
+        "humanizer_score": 0.0,
+        "class_probabilities": [
+          1.0,
+          2.1193745844831302e-32,
+          1.0476910406328732e-18
+        ],
+        "calibrated_confidence": 0.9983214207668926
+      },
+      {
+        "text": " Thus a philosophy of knowledge would take seriously the findings of psychological research on perception, inference and error.",
+        "label": "Human Written",
+        "ai_assistance_score": 0.0032335661817342043,
+        "confidence": "Low",
+        "start_index": 6662,
+        "end_index": 6789,
+        "word_count": 18,
+        "token_length": 20,
+        "is_humanized": false,
+        "humanizer_score": 0.0,
+        "class_probabilities": [
+          0.9967664480209351,
+          4.780561940908793e-39,
+          0.0032335661817342043
+        ],
+        "calibrated_confidence": 0.5752700798496947
+      },
+      {
+        "text": " Other philosophers argued for forms of inquiry that could not be subsumed straightforwardly into empirical science. Husserl's phenomenological inquiry was concerned with how things appear in experience and how they come to have meaning there.",
+        "label": "AI-Generated",
+        "ai_assistance_score": 1.0,
+        "confidence": "Medium",
+        "start_index": 6789,
+        "end_index": 7032,
+        "word_count": 36,
+        "token_length": 44,
+        "is_humanized": false,
+        "humanizer_score": 0.055651966482400894,
+        "class_probabilities": [
+          3.23629435695829e-15,
+          0.0,
+          1.0
+        ],
+        "calibrated_confidence": 0.9880620962369395
+      },
+      {
+        "text": " He argued that the abstractions of science could obscure the experience of the world on which scientific observation depended.",
+        "label": "AI-Generated",
+        "ai_assistance_score": 1.0,
+        "confidence": "High",
+        "start_index": 7032,
+        "end_index": 7159,
+        "word_count": 19,
+        "token_length": 21,
+        "is_humanized": false,
+        "humanizer_score": 0.055651966482400894,
+        "class_probabilities": [
+          3.446717683081882e-17,
+          0.0,
+          1.0
+        ],
+        "calibrated_confidence": 0.9914585936379836
+      },
+      {
+        "text": " These are alternative conceptions of philosophical rigour and its responsibilities.",
+        "label": "AI-Generated",
+        "ai_assistance_score": 0.999995231628418,
+        "confidence": "Low",
+        "start_index": 7159,
+        "end_index": 7243,
+        "word_count": 10,
+        "token_length": 12,
+        "is_humanized": false,
+        "humanizer_score": 0.055651966482400894,
+        "class_probabilities": [
+          4.767646714753937e-06,
+          5.534575349999173e-32,
+          0.999995231628418
+        ],
+        "calibrated_confidence": 0.7271657596705399
+      },
+      {
+        "text": " plato.stanford.edu",
+        "label": "Human Written",
+        "ai_assistance_score": 0.06316868960857391,
+        "confidence": "Low",
+        "start_index": 7243,
+        "end_index": 7262,
+        "word_count": 3,
+        "token_length": 5,
+        "is_humanized": false,
+        "humanizer_score": 0.0,
+        "class_probabilities": [
+          0.9368312954902649,
+          1.1665812088036687e-15,
+          0.06316868960857391
+        ],
+        "calibrated_confidence": 0.5309585690261428
+      }
+    ]
+  }
+}

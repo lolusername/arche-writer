@@ -1,0 +1,370 @@
+{
+  "provider": "Pangram",
+  "model_version": "4.1",
+  "before": {
+    "file": "rewrite-02.txt",
+    "sha256": "65adb5b5d6cb8f4cf341d475bc0432ccc07662f659806957a4152afa52c41282"
+  },
+  "after": {
+    "file": "rewrite-04.txt",
+    "sha256": "bd89d436a074d7d78fba6785c5162f2f29f425f2d590d7945c944ea6bdc6195f"
+  },
+  "method": "Every segment labeled Human Written in the before receipt occurs exactly once, unchanged, in each complete draft. Its after_range is that exact match in the later draft. after_segments lists all receipt segments that contain any part of the match, with their original labels. Segment numbers are one-based positions in each receipt’s windows array.",
+  "ranges": "All ranges use zero-based Unicode code point offsets into the named UTF-8 text after decoding, including whitespace and punctuation. The start is included and the end excluded. segment_range is the full later segment and overlap is its intersection with after_range.",
+  "counts": {
+    "original_human_written_segments": 12,
+    "entirely_ai_generated": 7,
+    "entirely_human_written": 4,
+    "spans_both_labels": 1
+  },
+  "matches": [
+    {
+      "before_segment": 3,
+      "before_range": [
+        710,
+        796
+      ],
+      "after_range": [
+        823,
+        909
+      ],
+      "after_segments": [
+        {
+          "segment": 3,
+          "segment_range": [
+            508,
+            909
+          ],
+          "overlap": [
+            823,
+            909
+          ],
+          "label": "AI-Generated"
+        }
+      ]
+    },
+    {
+      "before_segment": 4,
+      "before_range": [
+        796,
+        857
+      ],
+      "after_range": [
+        909,
+        970
+      ],
+      "after_segments": [
+        {
+          "segment": 4,
+          "segment_range": [
+            909,
+            991
+          ],
+          "overlap": [
+            909,
+            970
+          ],
+          "label": "AI-Generated"
+        }
+      ]
+    },
+    {
+      "before_segment": 5,
+      "before_range": [
+        857,
+        878
+      ],
+      "after_range": [
+        970,
+        991
+      ],
+      "after_segments": [
+        {
+          "segment": 4,
+          "segment_range": [
+            909,
+            991
+          ],
+          "overlap": [
+            970,
+            991
+          ],
+          "label": "AI-Generated"
+        }
+      ]
+    },
+    {
+      "before_segment": 6,
+      "before_range": [
+        878,
+        973
+      ],
+      "after_range": [
+        991,
+        1086
+      ],
+      "after_segments": [
+        {
+          "segment": 5,
+          "segment_range": [
+            991,
+            1238
+          ],
+          "overlap": [
+            991,
+            1086
+          ],
+          "label": "AI-Generated"
+        }
+      ]
+    },
+    {
+      "before_segment": 8,
+      "before_range": [
+        1127,
+        1264
+      ],
+      "after_range": [
+        1238,
+        1375
+      ],
+      "after_segments": [
+        {
+          "segment": 6,
+          "segment_range": [
+            1238,
+            1375
+          ],
+          "overlap": [
+            1238,
+            1375
+          ],
+          "label": "AI-Generated"
+        }
+      ]
+    },
+    {
+      "before_segment": 11,
+      "before_range": [
+        1982,
+        2220
+      ],
+      "after_range": [
+        2407,
+        2645
+      ],
+      "after_segments": [
+        {
+          "segment": 11,
+          "segment_range": [
+            2407,
+            2645
+          ],
+          "overlap": [
+            2407,
+            2645
+          ],
+          "label": "Human Written"
+        }
+      ]
+    },
+    {
+      "before_segment": 12,
+      "before_range": [
+        2220,
+        2505
+      ],
+      "after_range": [
+        2645,
+        2930
+      ],
+      "after_segments": [
+        {
+          "segment": 12,
+          "segment_range": [
+            2645,
+            2806
+          ],
+          "overlap": [
+            2645,
+            2806
+          ],
+          "label": "AI-Generated"
+        },
+        {
+          "segment": 13,
+          "segment_range": [
+            2806,
+            2930
+          ],
+          "overlap": [
+            2806,
+            2930
+          ],
+          "label": "AI-Generated"
+        }
+      ]
+    },
+    {
+      "before_segment": 13,
+      "before_range": [
+        2505,
+        2944
+      ],
+      "after_range": [
+        2930,
+        3369
+      ],
+      "after_segments": [
+        {
+          "segment": 14,
+          "segment_range": [
+            2930,
+            2999
+          ],
+          "overlap": [
+            2930,
+            2999
+          ],
+          "label": "AI-Generated"
+        },
+        {
+          "segment": 15,
+          "segment_range": [
+            2999,
+            3078
+          ],
+          "overlap": [
+            2999,
+            3078
+          ],
+          "label": "AI-Generated"
+        },
+        {
+          "segment": 16,
+          "segment_range": [
+            3078,
+            3170
+          ],
+          "overlap": [
+            3078,
+            3170
+          ],
+          "label": "AI-Generated"
+        },
+        {
+          "segment": 17,
+          "segment_range": [
+            3170,
+            3369
+          ],
+          "overlap": [
+            3170,
+            3369
+          ],
+          "label": "Human Written"
+        }
+      ]
+    },
+    {
+      "before_segment": 18,
+      "before_range": [
+        5096,
+        5388
+      ],
+      "after_range": [
+        5852,
+        6144
+      ],
+      "after_segments": [
+        {
+          "segment": 20,
+          "segment_range": [
+            4059,
+            6849
+          ],
+          "overlap": [
+            5852,
+            6144
+          ],
+          "label": "AI-Generated"
+        }
+      ]
+    },
+    {
+      "before_segment": 21,
+      "before_range": [
+        6048,
+        6407
+      ],
+      "after_range": [
+        6849,
+        7208
+      ],
+      "after_segments": [
+        {
+          "segment": 21,
+          "segment_range": [
+            6849,
+            7556
+          ],
+          "overlap": [
+            6849,
+            7208
+          ],
+          "label": "Human Written"
+        }
+      ]
+    },
+    {
+      "before_segment": 24,
+      "before_range": [
+        6980,
+        7255
+      ],
+      "after_range": [
+        8007,
+        8282
+      ],
+      "after_segments": [
+        {
+          "segment": 24,
+          "segment_range": [
+            7867,
+            8399
+          ],
+          "overlap": [
+            8007,
+            8282
+          ],
+          "label": "Human Written"
+        }
+      ]
+    },
+    {
+      "before_segment": 29,
+      "before_range": [
+        7904,
+        8120
+      ],
+      "after_range": [
+        9001,
+        9217
+      ],
+      "after_segments": [
+        {
+          "segment": 28,
+          "segment_range": [
+            9001,
+            9591
+          ],
+          "overlap": [
+            9001,
+            9217
+          ],
+          "label": "Human Written"
+        }
+      ]
+    }
+  ]
+}

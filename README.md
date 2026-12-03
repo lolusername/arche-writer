@@ -121,6 +121,6 @@ Under **Versions & export**, choose **Download original** to recover the exact f
 
 The Mac app uses Electron. All editions share a Vue editor, a local FastAPI service, and SQLite for document history. The final test page includes the essay and its scan record. [Read the result](docs/rewrite-quality.md)
 
-[Desktop packaging](desktop/README.md) · [API contract](docs/api-contract.md) · [Provider research](docs/provider-research.md) · [Third-party frontend notices](THIRD-PARTY-NOTICES.txt)
+[Local text dashboard](docs/text-atlas/index.html) · [Desktop packaging](desktop/README.md) · [API contract](docs/api-contract.md) · [Provider research](docs/provider-research.md) · [Third-party frontend notices](THIRD-PARTY-NOTICES.txt)
 
 </details>

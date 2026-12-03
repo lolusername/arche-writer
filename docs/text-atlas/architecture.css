@@ -1,0 +1,88 @@
+.architecture {
+  padding: 22px 0 12px;
+  color: var(--ink);
+}
+.architecture h3 {
+  font: 400 clamp(23px, 2.1vw, 32px)/1.15 var(--serif);
+  letter-spacing: -0.03em;
+}
+.architecture-intro,
+.architecture-card p {
+  font: 13px/1.5 var(--sans);
+  color: var(--muted);
+  margin: 6px 0 12px;
+}
+.architecture-grid {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: clamp(10px, 2.6vw, 34px);
+}
+.architecture-card {
+  margin: 0;
+  min-width: 0;
+  padding: 10px 0;
+}
+.architecture-card figcaption {
+  display: flex;
+  align-items: baseline;
+  gap: 4px 10px;
+  justify-content: space-between;
+  flex-wrap: wrap;
+  margin-bottom: 13px;
+}
+.architecture-card figcaption b {
+  font: 550 14px var(--sans);
+}
+.architecture-card figcaption span,
+.architecture-axis,
+.architecture-ceiling {
+  color: var(--muted);
+  font: 11px var(--mono);
+}
+.architecture-plane {
+  position: relative;
+  padding-left: 25px;
+}
+.architecture-ceiling {
+  position: absolute;
+  left: 0;
+  top: -5px;
+  font-size: 10px;
+}
+.architecture-plane svg {
+  width: 100%;
+  height: 100px;
+  display: block;
+  overflow: visible;
+}
+.architecture-card rect {
+  stroke: var(--surface, #fffefa);
+  fill: #356c78;
+}
+.architecture-card.rewrite rect {
+  fill: #aa593e;
+}
+.architecture-axis {
+  display: flex;
+  justify-content: space-between;
+  padding-left: 25px;
+  margin-top: 4px;
+}
+.architecture-card p {
+  font-size: 12px;
+  margin: 8px 0 0;
+}
+@media (max-width: 550px) {
+  .architecture-card figcaption span {
+    font-size: 10px;
+  }
+  .architecture-plane {
+    padding-left: 19px;
+  }
+  .architecture-axis {
+    padding-left: 19px;
+  }
+  .architecture-plane svg {
+    height: 77px;
+  }
+}

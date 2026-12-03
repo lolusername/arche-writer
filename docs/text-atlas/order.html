@@ -1,0 +1,22 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width,initial-scale=1" />
+    <title>Rewrite comparison</title>
+    <script>
+      const dashboard = new URL("index.html", location.href);
+      dashboard.search = location.search;
+      const previous = {
+        "#topology": "#loops",
+        "#main": "",
+        "#study-title": "",
+      };
+      dashboard.hash = previous[location.hash] ?? (location.hash || "");
+      location.replace(dashboard.href);
+    </script>
+  </head>
+  <body>
+    <p><a href="index.html">Open the rewrite comparison</a></p>
+  </body>
+</html>

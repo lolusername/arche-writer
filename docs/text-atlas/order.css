@@ -1,0 +1,316 @@
+.advanced .math-section {
+  padding: 27px 0;
+  border-top: 1px solid var(--rule);
+}
+.math-head,
+.controls,
+.reading-selection {
+  display: flex;
+  align-items: end;
+  justify-content: space-between;
+  gap: 12px;
+}
+.advanced h2 {
+  font: 400 clamp(27px, 3vw, 43px)/1.12 var(--serif);
+  letter-spacing: -0.045em;
+}
+.advanced h3 {
+  font: 400 26px/1.17 var(--serif);
+  letter-spacing: -0.03em;
+}
+.advanced p {
+  margin: 7px 0;
+  font-size: 14px;
+  line-height: 1.5;
+  color: var(--muted);
+  max-width: 90ch;
+}
+.math-head {
+  margin-bottom: 14px;
+}
+.controls {
+  justify-content: end;
+  flex-shrink: 0;
+}
+.advanced label {
+  display: grid;
+  gap: 3px;
+  color: var(--muted);
+  font: 550 11px var(--sans);
+}
+.advanced select {
+  padding: 6px 8px;
+  max-width: 100%;
+  border-radius: 3px;
+  border: 1px solid var(--rule);
+  background: var(--panel);
+  font: 500 13px var(--sans);
+}
+.weave-layout,
+.rate-layout {
+  display: grid;
+  grid-template-columns: minmax(0, 1.85fr) minmax(220px, 0.85fr);
+  border: 1px solid var(--rule);
+  border-radius: 4px;
+  background: var(--panel);
+  overflow: hidden;
+}
+.weave-panel,
+.math-note,
+#rate-plot {
+  padding: 19px;
+  min-width: 0;
+}
+.math-note {
+  background: #edf0e5;
+  border-left: 1px solid var(--rule);
+}
+.math-note dl {
+  display: grid;
+  grid-template-columns: 1fr auto;
+  gap: 6px 10px;
+  margin-top: 10px;
+  border-top: 1px solid var(--rule);
+  padding-top: 10px;
+}
+.math-note dt {
+  color: var(--muted);
+  font: 12px var(--sans);
+}
+.math-note dd {
+  font: 13px var(--mono);
+}
+#weave svg {
+  width: 100%;
+  height: 158px;
+  display: block;
+  overflow: visible;
+}
+.par-slot {
+  font: 11px var(--mono);
+  text-align: center;
+}
+.slot-labels {
+  position: relative;
+  height: 17px;
+  margin: 0;
+}
+.slot-labels span {
+  position: absolute;
+  transform: translateX(-50%);
+}
+.flow-label {
+  font: 600 13px var(--sans);
+  margin-block: 8px;
+}
+.advanced .technical,
+.reading-selection span {
+  font: 12px/1.45 var(--sans);
+  color: var(--muted);
+}
+.reading-selection {
+  margin: 14px 0 5px;
+  justify-content: start;
+  align-items: center;
+}
+.math-details {
+  margin: 11px 0 0;
+  padding-top: 9px;
+  border-top: 1px solid var(--light);
+}
+.math-details summary {
+  font-weight: 600;
+  font-size: 13px;
+}
+.math-details[open] summary {
+  margin-bottom: 9px;
+}
+.two-texts,
+.barcode-pair {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 14px;
+}
+.two-texts h4 {
+  font-size: 12px;
+  margin: 5px 0;
+}
+.two-texts p {
+  font: 18px/1.4 var(--serif);
+  color: var(--ink);
+}
+.formula {
+  font: 18px var(--serif) !important;
+}
+.rate-line {
+  display: grid;
+  grid-template-columns: minmax(95px, 1.3fr) minmax(56px, 1.8fr) 56px;
+  gap: 10px;
+  align-items: center;
+  padding: 12px 0;
+  border-bottom: 1px solid var(--light);
+  font: 13px var(--sans);
+}
+.rate-line b {
+  font: 13px var(--mono);
+  text-align: right;
+}
+.rate-rail {
+  position: relative;
+  height: 17px;
+  border-block: 1px solid var(--light);
+}
+.rate-rail::before {
+  content: "";
+  position: absolute;
+  left: 50%;
+  height: 100%;
+  border-left: 1px solid var(--ink);
+}
+.rate-rail span {
+  height: 9px;
+  top: 3px;
+  position: absolute;
+}
+.rate-line:first-child {
+  border-color: var(--rule);
+}
+.barcode-panel {
+  padding: 15px;
+  border: 1px solid var(--rule);
+  background: var(--panel);
+  border-radius: 3px;
+}
+.barcode-panel h3 {
+  font-size: 23px;
+}
+.bars {
+  margin: 12px 0;
+  height: 80px;
+  position: relative;
+  border-bottom: 1px solid var(--rule);
+  background: repeating-linear-gradient(
+    90deg,
+    var(--light),
+    var(--light) 1px,
+    transparent 1px,
+    transparent 25%
+  );
+}
+.bars span {
+  position: absolute;
+  border-block: 2px solid var(--orig);
+  min-width: 1px;
+}
+.barcode-panel:last-child .bars span {
+  border-color: var(--rev);
+}
+.bars p {
+  font: 13px var(--sans);
+  padding: 25px 5px;
+}
+.bar-axis {
+  display: flex;
+  justify-content: space-between;
+  font: 10px var(--mono);
+  color: var(--muted);
+}
+.advanced .observation {
+  border-left: 3px solid var(--orig);
+  padding-left: 11px;
+  color: var(--ink);
+  margin: 15px 0;
+}
+.scroll {
+  overflow-x: auto;
+}
+.math-table {
+  border-collapse: collapse;
+  width: 100%;
+  font-size: 14px;
+  margin-top: 16px;
+}
+.math-table caption {
+  text-align: left;
+  font-weight: 550;
+  margin: 8px 0;
+}
+.math-table th,
+.math-table td {
+  text-align: right;
+  padding: 7px;
+  border-bottom: 1px solid var(--light);
+  font-variant-numeric: tabular-nums;
+}
+.math-table th:first-child {
+  text-align: left;
+}
+.downloads pre {
+  overflow: auto;
+  font: 12px/1.6 var(--mono);
+}
+.downloads a,
+.math-details a {
+  text-decoration: underline;
+}
+@media (max-width: 820px) {
+  .math-head {
+    flex-wrap: wrap;
+    align-items: start;
+  }
+  .weave-layout,
+  .rate-layout {
+    grid-template-columns: 1fr;
+  }
+  .math-note {
+    border-left: 0;
+    border-top: 1px solid var(--rule);
+  }
+}
+@media (max-width: 560px) {
+  .advanced .math-section {
+    padding: 19px 0;
+  }
+  .controls {
+    flex-wrap: wrap;
+    justify-content: start;
+  }
+  .weave-panel,
+  .math-note,
+  #rate-plot {
+    padding: 11px;
+  }
+  #weave svg {
+    height: 124px;
+  }
+  .par-slot {
+    font-size: 9px;
+  }
+  .reading-selection {
+    flex-wrap: wrap;
+  }
+  .barcode-pair {
+    gap: 6px;
+  }
+  .barcode-panel {
+    padding: 8px;
+  }
+  .barcode-panel h3 {
+    font-size: 18px;
+  }
+  .two-texts {
+    grid-template-columns: 1fr;
+  }
+  .rate-line {
+    gap: 6px;
+  }
+  .advanced .intro h1 {
+    font-size: 34px;
+  }
+}
+@media (max-width: 560px) {
+  .advanced .math-head .controls {
+    max-width: 100%;
+    min-width: 0;
+  }
+}

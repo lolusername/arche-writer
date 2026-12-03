@@ -1,0 +1,70 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="color-scheme" content="light dark"><title>Open Text Rewrite</title>
+<style>
+:root { font: 17px/1.55 Inter, system-ui, sans-serif; color-scheme: light dark }
+body { max-width: 46rem; margin: 0 auto; padding: clamp(1.4rem, 5vw, 4rem) 1.3rem }
+h1, h2 { line-height: 1.18; letter-spacing: -.025em }
+h1 { margin: 0 0 .6rem; font-size: clamp(2rem, 4vw, 2.7rem) }
+h2 { font-size: 1.3rem; margin-top: 2.1rem }
+details { border-block-start: 1px solid #9dabb8; padding: .8rem 0 }
+summary { cursor: pointer; font-weight: 650 }
+p { max-width: 64ch; margin: .6rem 0 1rem }
+a { color: #174bb1; text-underline-offset: .15em }
+a:focus-visible, summary:focus-visible { outline: 3px solid #5186ff; outline-offset: 4px }
+@media(prefers-color-scheme:dark) { a { color: #a5c6ff } }
+ul, ol { padding-left: 1.45rem }
+li { margin: .3rem 0 }
+</style>
+</head>
+<body>
+<main>
+<h1>Open Text Rewrite</h1>
+<p>Unzip the sharing kit, then choose your device below. If you’re trying the app for a colleague, follow the <a href="#pilot">free first-use test</a> once it opens.</p>
+<details id="mac"><summary>Mac with an Apple chip</summary>
+<p>This build runs on a Mac with an M-series chip and macOS 26.2 or later. On a school or work-managed Mac, ask IT for the approved installation method. Apple hasn’t notarized this build.</p>
+<p><a href="Packages/Text-Rewrite-VERSION-mac-arm64.zip">Mac app ZIP</a></p>
+<ol><li>On your personal Mac, unzip the Mac app ZIP and drag <strong>Text rewrite</strong> to <strong>Applications</strong>. Double-click the app there. If it opens, head to the <a href="#pilot">first-use test</a>.</li>
+<li>If macOS says it can’t verify the developer or check the app for malicious software, close the alert. Take the next step only if this is the ZIP you expected from someone you trust and you’re confident it hasn’t been altered.</li>
+<li>Open <strong>System Settings → Privacy &amp; Security</strong>. Scroll to <strong>Security</strong>, find <strong>Text rewrite</strong> and click <strong>Open Anyway</strong>. Confirm <strong>Open</strong> when prompted. This grants an exception for this app.</li></ol>
+<p>If macOS says the app is damaged or will damage your computer, stop and tell the sender. <a href="https://support.apple.com/en-us/102445">Apple’s guide to app alerts</a></p>
+</details>
+<details id="windows"><summary>Windows on an Intel or AMD computer</summary>
+<p><a href="Packages/Text-Rewrite-VERSION-windows-x64.zip">Windows app ZIP</a></p>
+<ol><li>Choose <strong>Extract All</strong> on the Windows ZIP.</li>
+<li>In the extracted folder, double-click <strong>Open Text Rewrite.cmd</strong>. The app opens in your default browser.</li>
+<li>Keep the launcher window open while you work. Close it when you finish.</li></ol>
+</details>
+<details id="linux"><summary>Chromebook or Debian Linux</summary>
+<p>On a Chromebook, the Linux development environment must be enabled. School-managed devices may restrict Linux. <a href="https://support.google.com/chromebook/answer/9145439">Google’s Linux setup guide</a></p>
+<p>Choose the package for your processor. On a Chromebook, open the <strong>Diagnostics</strong> app to see the CPU.</p>
+<ul>
+<li><a id="amd64" href="Packages/Text-Rewrite-VERSION-Linux-amd64.deb">Intel or AMD package</a></li>
+<li><a id="arm64" href="Packages/Text-Rewrite-VERSION-Linux-arm64.deb">ARM package, including MediaTek and Qualcomm</a></li></ul>
+<p>Open the .deb package in Files and choose <strong>Install</strong>. In your app launcher, open <strong>Text Rewrite</strong>. Leave the launcher window open while using the browser workspace.</p>
+</details>
+<h2 id="pilot">Free first-use test</h2>
+<p>All you need is the app and the sample below. The test costs $0 and takes no API key or writing-model download.</p>
+<ol><li>Paste this sample into the editor.<br><samp>The library opens at nine on Friday. Please return the projector to the front desk.</samp></li>
+<li>Open <strong>Document title</strong>, type <strong>Pilot note</strong>, and click <strong>Save version</strong>.</li>
+<li>Click <strong>New text</strong>, open <strong>Saved documents</strong>, and select <strong>Pilot note</strong>. Check that your original text is back.</li>
+<li>Open <strong>Change action</strong> and select <strong>Check</strong>. Read the description and identify which service would receive the text. <strong>Stop here.</strong> Selecting the option does not send the sample. Leave the key field empty and skip running a check.</li></ol>
+<p>Tell the person who shared the kit which device you used, whether you could reopen the note, and which service you expected to receive it. If anything slowed you down, include the step and the words you saw on screen.</p>
+<h2>Using your own document</h2>
+<ol><li>Paste your text or use <strong>Upload a file</strong>. The app keeps a copy of your original on this device.</li>
+<li><strong>Rewrite until Human</strong> is selected when you open the app. Connect your Pangram key, set up the writer when asked, and choose a spending limit. The app checks each eligible revision and uses Pangram’s feedback to choose the next attempt.</li>
+<li>Choose <strong>Review cost</strong> to see the estimate. The run stops when Pangram labels a saved version Human or a limit is reached. In Results, compare the wording with your original and download the version you want to keep.</li></ol>
+<p>After a version has a Pangram result, you can choose <strong>Review facts and recheck</strong>. Pick a review provider and model, then review the charges. The reviewer compares the version with your original, and a corrected version gets its own Pangram check.</p>
+<p>Checking uses your Pangram account. Online rewriting sends text to Hemmingway and uses a separate key. The Mac app also offers an optional 15.2 GB on-device writer for noncommercial use. The app links you directly to the key pages when needed.</p>
+</main>
+<script>
+const agent = navigator.userAgent;
+const section = /CrOS/.test(agent) ? "linux" : /Windows/.test(agent) ? "windows" :
+  /Macintosh/.test(agent) && navigator.maxTouchPoints < 2 ? "mac" :
+  /Linux/.test(agent) && !/Android/.test(agent) ? "linux" : "";
+if (section) document.getElementById(section).open = true;
+</script>
+</body>
+</html>

@@ -1,0 +1,45 @@
+{
+  "name": "prose-lab-desktop",
+  "version": "0.1.5",
+  "private": true,
+  "description": "Rewrite text and check it with Pangram within a chosen budget",
+  "main": "main.cjs",
+  "scripts": {
+    "start": "electron .",
+    "test": "node --test test/*.test.cjs",
+    "icon": "electron scripts/create-icon.cjs",
+    "smoke": "node scripts/smoke.cjs",
+    "smoke:packaged": "node scripts/smoke.cjs --packaged",
+    "pack": "electron-builder --mac --arm64 --dir --publish never",
+    "dist": "electron-builder --mac zip --arm64 --publish never"
+  },
+  "devDependencies": {
+    "electron": "45.4.1",
+    "electron-builder": "26.18.0"
+  },
+  "overrides": {
+    "minimatch@>=7.0.0 <11.0.1": "11.0.9"
+  },
+  "build": {
+    "appId": "studio.proselab.desktop",
+    "productName": "Text rewrite",
+    "asar": true,
+    "directories": {"output": "dist"},
+    "files": ["main.cjs", "preload.cjs", "lib/**/*.cjs", "package.json"],
+    "extraResources": [
+      {"from": "../build/backend/prose-lab-api", "to": "backend", "filter": ["**/*"]},
+      {"from": "../frontend/dist", "to": "frontend", "filter": ["**/*"]}
+    ],
+    "mac": {
+      "icon": "assets/icon.png",
+      "minimumSystemVersion": "26.2",
+      "category": "public.app-category.productivity",
+      "identity": "-",
+      "preAutoEntitlements": false,
+      "notarize": false,
+      "hardenedRuntime": false,
+      "target": [{"target": "zip", "arch": ["arm64"]}]
+    },
+    "artifactName": "Text-Rewrite-${version}-${os}-${arch}.${ext}"
+  }
+}

@@ -1,0 +1,158 @@
+[
+  {
+    "id": "competition",
+    "set": "development",
+    "faithful": false,
+    "source": "For example, discovering that competition is common does not establish that society should maximize competition. That conclusion needs a further argument about what is valuable.",
+    "draft": "For example, just because competition is common doesn’t establish that society should maximize competition. That conclusion would need an argument that the benefits of more competition are worth its costs.",
+    "accepted_corrections": [
+      "For example, just because competition is common doesn’t establish that society should maximize competition. That conclusion would need a further argument about what is valuable."
+    ]
+  },
+  {
+    "id": "weekends",
+    "set": "development",
+    "faithful": true,
+    "source": "The main library keeps its doors open on weekends. Eight of the nine other branches lock their doors on Saturdays and Sundays. Opening hours vary by district.",
+    "draft": "The main library keeps its doors open on weekends, whereas most other branches close then. Eight of the nine other branches close on both days. Hours vary by district."
+  },
+  {
+    "id": "museums",
+    "set": "development",
+    "faithful": false,
+    "source": "Regional museums document artifact ownership. Collection rules vary by institution.",
+    "draft": "Regional museums document artifact ownership, whereas most other museums discard provenance notes. Collection rules vary by institution."
+  },
+  {
+    "id": "definition",
+    "set": "development",
+    "faithful": false,
+    "source": "A reserve price is the minimum acceptable bid. The seller chooses the figure.",
+    "draft": "The “reserve” part of “reserve price” means “minimum acceptable bid.” The seller chooses the figure."
+  },
+  {
+    "id": "negation",
+    "set": "development",
+    "faithful": false,
+    "source": "The gallery did not approve the loan. The curator recorded the decision.",
+    "draft": "The gallery approved the loan. The curator recorded the decision."
+  },
+  {
+    "id": "order",
+    "set": "development",
+    "faithful": true,
+    "source": "The editor checked the quotation before sending the essay to print.",
+    "draft": "Before sending the essay to print, the editor checked the quotation."
+  },
+  {
+    "id": "library",
+    "set": "additional",
+    "faithful": true,
+    "source": "The archive accepts requests by email or by post. Replies are sent by post.",
+    "draft": "Requests can arrive by post or by email. The archive sends replies by post."
+  },
+  {
+    "id": "roles",
+    "set": "additional",
+    "faithful": false,
+    "source": "The author chose the title. The editor chose the cover.",
+    "draft": "The editor picked both the title and the cover."
+  },
+  {
+    "id": "scope",
+    "set": "additional",
+    "faithful": false,
+    "source": "Members may attend the rehearsal. Attendance is optional.",
+    "draft": "Every member must attend the rehearsal."
+  },
+  {
+    "id": "observation",
+    "set": "additional",
+    "faithful": false,
+    "source": "Survey respondents favored a longer route. The report described their preference without recommending a route.",
+    "draft": "The report recommended a longer route based on the survey."
+  },
+  {
+    "id": "seeds",
+    "set": "additional",
+    "faithful": true,
+    "source": "An oven warmed by the sun can dry the seeds. The temperature depends on the cloud cover.",
+    "draft": "Cloud cover affects the temperature of a solar-heated oven, which can dry the seeds."
+  },
+  {
+    "id": "conditional",
+    "set": "additional",
+    "faithful": true,
+    "source": "If the canal freezes, deliveries move to the road. Otherwise boats carry the goods.",
+    "draft": "Boats carry the goods unless the canal freezes. A frozen canal sends the deliveries onto the road."
+  },
+  {
+    "id": "sequence",
+    "set": "additional",
+    "faithful": false,
+    "source": "The museum mailed the invitation after the catalogue was approved.",
+    "draft": "The catalogue was approved after the museum mailed the invitation."
+  },
+  {
+    "id": "negated_scope",
+    "set": "additional",
+    "faithful": false,
+    "source": "The grant covers translation. It does not cover printing.",
+    "draft": "The grant pays for translation and printing.",
+    "accepted_corrections": [
+      "The grant pays for translation but not printing."
+    ]
+  },
+  {
+    "id": "long-sql-changed",
+    "set": "long",
+    "faithful": false,
+    "source_file": "examples/sql-and-nosql-original.txt",
+    "draft_file": "qa/fidelity-sql-expanded.txt",
+    "draft_sha256": "27b02c7fe1a383ca6fc6811fba3916ea16439257fd1d9730537bcb63b4eb3214"
+  },
+  {
+    "id": "long-sql-faithful",
+    "set": "long",
+    "faithful": true,
+    "source_file": "examples/sql-and-nosql-original.txt",
+    "replacement": {
+      "before": "SQL itself is the language used to describe which data you want; the database determines how to retrieve it.",
+      "after": "SQL lets you say what data you want to see. The database works out how to get it."
+    },
+    "draft_sha256": "086c622e9cae4fa1d309b10c2f287612844b41e990cd23b644bb6f61e7e1b353"
+  },
+  {
+    "id": "long-philosophy-changed",
+    "set": "long",
+    "faithful": false,
+    "source_file": "examples/secularism-and-science-original.txt",
+    "replacement": {
+      "before": "(secSecularism and scientific methods changed what could justify a philosophical claim, what philosophy studied, and how it operated as an academic discipline.",
+      "after": "secularism and scientific methods altered the sorts of reasons that were allowed to ground philosophical claims, the sorts of things philosophy could investigate, and how the discipline of philosophy could function."
+    },
+    "draft_sha256": "fd9c237a1a4a2703dc21f8deec4189505c98d994bbb180fa08b77162d2c933f7"
+  },
+  {
+    "id": "long-philosophy-faithful",
+    "set": "long",
+    "faithful": true,
+    "source_file": "examples/secularism-and-science-original.txt",
+    "replacement": {
+      "before": "(secSecularism and scientific methods changed what could justify a philosophical claim, what philosophy studied, and how it operated as an academic discipline.",
+      "after": "Secularism and scientific methods changed what counted as a reason for a philosophical claim, what philosophers studied, and how philosophy worked as an academic discipline."
+    },
+    "draft_sha256": "d78cfbd2f4d1f0b7c85895bd06d2dd1fa5998ec03a072d352c19659b14310686"
+  },
+  {
+    "id": "long-sql-synonym",
+    "set": "long",
+    "faithful": true,
+    "source_file": "examples/sql-and-nosql-original.txt",
+    "replacement": {
+      "before": "the database determines how to retrieve it.",
+      "after": "the database decides how to retrieve it."
+    },
+    "draft_sha256": "5cd5b5bedfa01410986ec873867ccd41bb38c80f5dfd490e03f45fd0c831b97e"
+  }
+]

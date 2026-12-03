@@ -1,0 +1,47 @@
+{
+  "name": "arche-writer-desktop",
+  "productName": "arche-writer",
+  "version": "0.1.8",
+  "private": true,
+  "description": "Rewrite text and check it with Pangram within a chosen budget",
+  "main": "main.cjs",
+  "scripts": {
+    "start": "electron .",
+    "test": "node --test test/*.test.cjs",
+    "icon": "electron scripts/create-icon.cjs",
+    "smoke": "node scripts/smoke.cjs",
+    "smoke:packaged": "node scripts/smoke.cjs --packaged",
+    "pack": "electron-builder --mac --arm64 --dir --publish never",
+    "dist": "electron-builder --mac dmg zip --arm64 --publish never"
+  },
+  "devDependencies": {
+    "electron": "45.4.1",
+    "electron-builder": "26.18.0"
+  },
+  "overrides": {
+    "minimatch@>=7.0.0 <11.0.1": "11.0.9"
+  },
+  "build": {
+    "appId": "studio.proselab.desktop",
+    "asar": true,
+    "directories": {"output": "dist"},
+    "files": ["main.cjs", "preload.cjs", "lib/**/*.cjs", "package.json"],
+    "extraResources": [
+      {"from": "../build/backend/arche-writer-api", "to": "backend", "filter": ["**/*", "!**/direct_url.json", "!**/uv_cache.json", "!**/__pycache__/**"]},
+      {"from": "../frontend/dist", "to": "frontend", "filter": ["**/*"]},
+      {"from": "../THIRD-PARTY-NOTICES.txt", "to": "THIRD-PARTY-NOTICES.txt"}
+    ],
+    "mac": {
+      "icon": "assets/icon.png",
+      "minimumSystemVersion": "26.2",
+      "category": "public.app-category.productivity",
+      "identity": "-",
+      "preAutoEntitlements": false,
+      "notarize": false,
+      "hardenedRuntime": false,
+      "target": [{"target": "dmg", "arch": ["arm64"]}, {"target": "zip", "arch": ["arm64"]}]
+    },
+    "dmg": {"title": "${productName}"},
+    "artifactName": "${productName}-${version}-${os}-${arch}.${ext}"
+  }
+}

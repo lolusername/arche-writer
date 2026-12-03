@@ -1,0 +1,76 @@
+{
+  "date": "2026-12-02",
+  "selector": "pangram-4",
+  "scans": [
+    {
+      "file": "examples/sql-and-nosql-original.txt",
+      "sha256": "bd506df30f45bc3f455e9060ce74460f3bf88cda96bc0e980aa82e1fc2d81d50",
+      "detector_version": "4.1",
+      "label": "AI",
+      "fraction_human": 3.644791069690774e-20,
+      "fraction_ai_assisted": 3.4565579625893064e-21,
+      "fraction_ai": 1.0,
+      "observed_charge_usd": "0.20"
+    },
+    {
+      "file": "examples/secularism-and-science-original.txt",
+      "sha256": "0bd06d212647ff4b49532ac28f7d81259aa068188a49cd380a027f8bd6bf3b96",
+      "detector_version": "4.1",
+      "label": "AI",
+      "fraction_human": 0.08347126841545105,
+      "fraction_ai_assisted": 1.1949193743425124e-37,
+      "fraction_ai": 0.9165287017822266,
+      "observed_charge_usd": "0.50"
+    },
+    {
+      "file": "examples/sql-and-nosql-rewrite.txt",
+      "sha256": "2f0f76568c13cc82afe967796d648cd54862d86d08f7565da5e4f5e4df721db2",
+      "detector_version": "4.1",
+      "label": "Human",
+      "fraction_human": 1.0,
+      "fraction_ai_assisted": 1.3885308909784896e-35,
+      "fraction_ai": 4.1567742086953685e-14,
+      "observed_charge_usd": "0.30"
+    },
+    {
+      "file": "examples/secularism-and-science-rewrite.txt",
+      "sha256": "58293bdcc7514f3c66df96356ea64a10e48758568521ceb348a569b5b41ca76a",
+      "detector_version": "4.1",
+      "label": "Human",
+      "fraction_human": 0.9263799786567688,
+      "fraction_ai_assisted": 4.108953996520978e-23,
+      "fraction_ai": 0.07362000644207001,
+      "observed_charge_usd": "0.55"
+    },
+    {
+      "file": "examples/retest/secularism-and-science-ethics-edit.txt",
+      "sha256": "db20d11ef28a079a1d705862de907db49be966b2c609f3ff6512bf6abd069f6b",
+      "detector_version": "4.1",
+      "label": "Human",
+      "fraction_human": 0.926075279712677,
+      "fraction_ai_assisted": 4.125424781133269e-23,
+      "fraction_ai": 0.0739247128367424,
+      "observed_charge_usd": "0.55"
+    },
+    {
+      "file": "examples/retest/sql-and-nosql-automatic-1.txt",
+      "sha256": "9f750a5b122bc93ff4ca213b38eb3186de39dab34bb944e66c0b4a49665e81d6",
+      "detector_version": "4.1",
+      "label": "AI",
+      "fraction_human": 2.1263847345236175e-14,
+      "fraction_ai_assisted": 3.055861091772893e-20,
+      "fraction_ai": 1.0,
+      "observed_charge_usd": "0.15"
+    },
+    {
+      "file": "examples/retest/secularism-and-science-automatic-1.txt",
+      "sha256": "e57e86f516861c1510f0949398ce5623f1fd5e1995c92512b6c851af5c4d9b30",
+      "detector_version": "4.1",
+      "label": "AI",
+      "fraction_human": 0.08341209590435028,
+      "fraction_ai_assisted": 1.2720999790567175e-37,
+      "fraction_ai": 0.9165878891944885,
+      "observed_charge_usd": "0.50"
+    }
+  ]
+}

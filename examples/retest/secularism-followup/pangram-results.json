@@ -1,0 +1,353 @@
+{
+  "dates_new_york": [
+    "2026-12-02"
+  ],
+  "dates_utc": [
+    "2026-12-03"
+  ],
+  "source": "examples/secularism-and-science-original.txt",
+  "source_sha256": "0bd06d212647ff4b49532ac28f7d81259aa068188a49cd380a027f8bd6bf3b96",
+  "budget_usd": "4.00",
+  "observed_total_usd": "3.85",
+  "scans": [
+    {
+      "file": "examples/retest/secularism-followup/rewrite-01.txt",
+      "sha256": "5c46115d5f1f57adc5721255c7480b61a1b8b2f2b0a38cc2260fc24b1370e6c1",
+      "run": "secularism-whole-check",
+      "method": {
+        "label": "Hemmingway whole-essay experiment",
+        "generation_workflow": "The local Hemmingway model received all eleven source passages in one writing request. The experiment matched the resulting paragraphs to the source and reattached the nine references. The released app reviewed and scanned the exact saved version.",
+        "human_edits": false
+      },
+      "run_action": "scan",
+      "paid_scan_within_run": 1,
+      "app_scan_saved_at": "2026-12-03T01:40:38.148293+00:00",
+      "generation_attempt": null,
+      "app_word_count": 1162,
+      "selector": "pangram-4",
+      "detector_version": "4.1",
+      "label": "AI",
+      "fraction_human": 0.18389199674129486,
+      "fraction_ai_assisted": 1.121054353898777e-37,
+      "fraction_ai": 0.816107988357544,
+      "observed_charge_usd": "0.55",
+      "source_to_scored_version": [
+        {
+          "kind": "original",
+          "sha256": "0bd06d212647ff4b49532ac28f7d81259aa068188a49cd380a027f8bd6bf3b96"
+        },
+        {
+          "kind": "rewrite",
+          "sha256": "5c46115d5f1f57adc5721255c7480b61a1b8b2f2b0a38cc2260fc24b1370e6c1",
+          "strategy": "whole_document_experiment",
+          "provider": "mlx",
+          "model": "Hemmingway-1.5 local 4-bit"
+        }
+      ]
+    },
+    {
+      "file": "examples/retest/secularism-followup/rewrite-02.txt",
+      "sha256": "65adb5b5d6cb8f4cf341d475bc0432ccc07662f659806957a4152afa52c41282",
+      "run": "secularism-followup-1",
+      "method": {
+        "label": "Automatic rewrite and scan",
+        "generation_workflow": "arche-writer 0.1.9 on-device Hemmingway",
+        "human_edits": false
+      },
+      "run_action": "rewrite_scan",
+      "paid_scan_within_run": 1,
+      "app_scan_saved_at": "2026-12-03T01:48:01.518621+00:00",
+      "generation_attempt": 3,
+      "app_word_count": 1169,
+      "selector": "pangram-4",
+      "detector_version": "4.1",
+      "label": "Mixed",
+      "fraction_human": 0.2884584665298462,
+      "fraction_ai_assisted": 2.5014706119220398e-27,
+      "fraction_ai": 0.7115415334701538,
+      "observed_charge_usd": "0.55",
+      "source_to_scored_version": [
+        {
+          "kind": "original",
+          "sha256": "0bd06d212647ff4b49532ac28f7d81259aa068188a49cd380a027f8bd6bf3b96"
+        },
+        {
+          "kind": "rewrite",
+          "sha256": "0fa98d17268f065e2e65d851b6c0c2dfa83291370a14aac5517f82ef5791b886",
+          "strategy": "full",
+          "style": "simple",
+          "seed": 421,
+          "automatic_seed": 421,
+          "provider": "mlx",
+          "model": "cowWhySo/Hemmingway-1.5-MLX-4bit"
+        },
+        {
+          "kind": "rewrite",
+          "sha256": "aa759b9f9cff6d45565c2b1e3d87e3f29218612ff3c719de53563b69663a29f1",
+          "strategy": "source_repair"
+        },
+        {
+          "kind": "rewrite",
+          "sha256": "65adb5b5d6cb8f4cf341d475bc0432ccc07662f659806957a4152afa52c41282",
+          "strategy": "source_repair"
+        }
+      ]
+    },
+    {
+      "file": "examples/retest/secularism-followup/rewrite-03.txt",
+      "sha256": "ddd66056126852bcdbc22a1d818eac6ad062e02505316eff8d9e8d30fbd13d55",
+      "run": "secularism-qwen-check",
+      "method": {
+        "label": "Local Qwen rewrite in the released app",
+        "generation_workflow": "A Qwen3.6-27B model on the Mac used the released app’s compatible writer connection and Natural style with an instruction to lead with an existing example. The app reviewed the saved draft before a separate Check action.",
+        "human_edits": false
+      },
+      "run_action": "scan",
+      "paid_scan_within_run": 1,
+      "app_scan_saved_at": "2026-12-03T01:53:53.006599+00:00",
+      "generation_attempt": 1,
+      "app_word_count": 1129,
+      "selector": "pangram-4",
+      "detector_version": "4.1",
+      "label": "AI",
+      "fraction_human": 0.11278738081455231,
+      "fraction_ai_assisted": 5.3948568310295716e-24,
+      "fraction_ai": 0.8872126340866089,
+      "observed_charge_usd": "0.55",
+      "source_to_scored_version": [
+        {
+          "kind": "original",
+          "sha256": "0bd06d212647ff4b49532ac28f7d81259aa068188a49cd380a027f8bd6bf3b96"
+        },
+        {
+          "kind": "rewrite",
+          "sha256": "ddd66056126852bcdbc22a1d818eac6ad062e02505316eff8d9e8d30fbd13d55",
+          "strategy": "full",
+          "style": "natural",
+          "seed": 719,
+          "provider": "openai_compatible",
+          "model": "local-qwen3.6-27b"
+        }
+      ]
+    },
+    {
+      "file": "examples/retest/secularism-followup/rewrite-04.txt",
+      "sha256": "bd89d436a074d7d78fba6785c5162f2f29f425f2d590d7945c944ea6bdc6195f",
+      "run": "secularism-feedback-check",
+      "method": {
+        "label": "Local Hemmingway edit using Pangram feedback",
+        "generation_workflow": "Hemmingway revised flagged spans in the Mixed version, using the original as a reference. All twelve Human-labeled spans were kept. The app restored an ethics passage and checked the entire saved draft.",
+        "human_edits": false
+      },
+      "run_action": "scan",
+      "paid_scan_within_run": 1,
+      "app_scan_saved_at": "2026-12-03T02:33:11.624163+00:00",
+      "generation_attempt": null,
+      "app_word_count": 1368,
+      "selector": "pangram-4",
+      "detector_version": "4.1",
+      "label": "Mixed",
+      "fraction_human": 0.32808375358581543,
+      "fraction_ai_assisted": 6.246234319074596e-35,
+      "fraction_ai": 0.6719162464141846,
+      "observed_charge_usd": "0.65",
+      "source_to_scored_version": [
+        {
+          "kind": "original",
+          "sha256": "0bd06d212647ff4b49532ac28f7d81259aa068188a49cd380a027f8bd6bf3b96"
+        },
+        {
+          "kind": "rewrite",
+          "sha256": "0fa98d17268f065e2e65d851b6c0c2dfa83291370a14aac5517f82ef5791b886",
+          "strategy": "full",
+          "style": "simple",
+          "seed": 421,
+          "automatic_seed": 421,
+          "provider": "mlx",
+          "model": "cowWhySo/Hemmingway-1.5-MLX-4bit"
+        },
+        {
+          "kind": "rewrite",
+          "sha256": "aa759b9f9cff6d45565c2b1e3d87e3f29218612ff3c719de53563b69663a29f1",
+          "strategy": "source_repair"
+        },
+        {
+          "kind": "rewrite",
+          "sha256": "65adb5b5d6cb8f4cf341d475bc0432ccc07662f659806957a4152afa52c41282",
+          "strategy": "source_repair"
+        },
+        {
+          "kind": "rewrite",
+          "sha256": "28d24fffb3b6d7ce3cd9186997fdf3d2506fba06fc747d4075ffd2fa0103fe3a",
+          "strategy": "multiwindow_local_experiment",
+          "provider": "mlx",
+          "model": "Hemmingway-1.5 local 4-bit"
+        },
+        {
+          "kind": "rewrite",
+          "sha256": "bd89d436a074d7d78fba6785c5162f2f29f425f2d590d7945c944ea6bdc6195f",
+          "strategy": "source_repair",
+          "provider": "mlx",
+          "model": "Hemmingway-1.5 local 4-bit"
+        }
+      ]
+    },
+    {
+      "file": "examples/retest/secularism-followup/rewrite-05.txt",
+      "sha256": "4b975b1f8fc7f7c317caae177735d075e37127077fb0bb9b566ddefeea4f6558",
+      "run": "secularism-followup-3",
+      "method": {
+        "label": "Automatic rewrite and scan",
+        "generation_workflow": "arche-writer 0.1.9 on-device Hemmingway",
+        "human_edits": false
+      },
+      "run_action": "rewrite_scan",
+      "paid_scan_within_run": 1,
+      "app_scan_saved_at": "2026-12-03T02:58:44.259947+00:00",
+      "generation_attempt": 1,
+      "app_word_count": 1156,
+      "selector": "pangram-4",
+      "detector_version": "4.1",
+      "label": "AI",
+      "fraction_human": 0.05649137869477272,
+      "fraction_ai_assisted": 1.401298464324817e-45,
+      "fraction_ai": 0.9435086250305176,
+      "observed_charge_usd": "0.55",
+      "source_to_scored_version": [
+        {
+          "kind": "original",
+          "sha256": "0bd06d212647ff4b49532ac28f7d81259aa068188a49cd380a027f8bd6bf3b96"
+        },
+        {
+          "kind": "rewrite",
+          "sha256": "4b975b1f8fc7f7c317caae177735d075e37127077fb0bb9b566ddefeea4f6558",
+          "strategy": "full",
+          "style": "simple",
+          "seed": 423,
+          "automatic_seed": 423,
+          "provider": "mlx",
+          "model": "cowWhySo/Hemmingway-1.5-MLX-4bit"
+        }
+      ]
+    },
+    {
+      "file": "examples/retest/secularism-followup/rewrite-06.txt",
+      "sha256": "c4320480d5fb64b2f229769d8b5e2b8ca6aa349204c093ce85f45e9e5c02ae4e",
+      "run": "secularism-notes-check",
+      "method": {
+        "label": "Local Qwen essay written from notes",
+        "generation_workflow": "Local Qwen made notes from the original, wrote a fresh essay from the notes, and revised it against the original. The app reviewed the final wording before the full-text scan.",
+        "human_edits": false
+      },
+      "run_action": "scan",
+      "paid_scan_within_run": 1,
+      "app_scan_saved_at": "2026-12-03T03:27:58.056537+00:00",
+      "generation_attempt": 2,
+      "app_word_count": 1113,
+      "selector": "pangram-4",
+      "detector_version": "4.1",
+      "label": "AI",
+      "fraction_human": 0.03620774671435356,
+      "fraction_ai_assisted": 0.0,
+      "fraction_ai": 0.9637922644615173,
+      "observed_charge_usd": "0.55",
+      "source_to_scored_version": [
+        {
+          "kind": "original",
+          "sha256": "0bd06d212647ff4b49532ac28f7d81259aa068188a49cd380a027f8bd6bf3b96"
+        },
+        {
+          "kind": "rewrite",
+          "sha256": "c4320480d5fb64b2f229769d8b5e2b8ca6aa349204c093ce85f45e9e5c02ae4e",
+          "strategy": "case_first",
+          "automatic_seed": 420,
+          "provider": "local Qwen 3.6 27B, experimental notes-to-essay and source-guided revision"
+        }
+      ]
+    },
+    {
+      "file": "examples/retest/secularism-followup/rewrite-07.txt",
+      "sha256": "016886b37a8d23e00987e671c9c39a1f668fd5d8c2ffa11bc022a8628d0244ff",
+      "run": "secularism-conservative-check",
+      "method": {
+        "label": "Local Hemmingway edit close to the original",
+        "generation_workflow": "Hemmingway rewrote the essay locally. After review, most paragraphs returned to the source wording. The model shortened the Hume and Kant paragraph. The app reviewed the complete version before this scan.",
+        "human_edits": false
+      },
+      "run_action": "scan",
+      "paid_scan_within_run": 1,
+      "app_scan_saved_at": "2026-12-03T03:41:55.543254+00:00",
+      "generation_attempt": null,
+      "app_word_count": 992,
+      "selector": "pangram-4",
+      "detector_version": "4.1",
+      "label": "AI",
+      "fraction_human": 0.08987471461296082,
+      "fraction_ai_assisted": 3.7679504990504326e-36,
+      "fraction_ai": 0.9101253151893616,
+      "observed_charge_usd": "0.45",
+      "source_to_scored_version": [
+        {
+          "kind": "original",
+          "sha256": "0bd06d212647ff4b49532ac28f7d81259aa068188a49cd380a027f8bd6bf3b96"
+        },
+        {
+          "kind": "rewrite",
+          "sha256": "02d101c8de4eca44f5a2e7209cb37a9d9a42054e662483b43f67ee0c207e9acf",
+          "strategy": "brief_question_guided_essay",
+          "provider": "mlx",
+          "model": "Hemmingway-1.5 local 4-bit"
+        },
+        {
+          "kind": "rewrite",
+          "sha256": "be009316183d26c35156a00e5fa4d9626131ed8a5c6258625380a86d0d051f77",
+          "strategy": "source_repair",
+          "provider": "mlx",
+          "model": "Hemmingway-1.5 local 4-bit"
+        },
+        {
+          "kind": "rewrite",
+          "sha256": "b2be2d2f023b8bd3c872a971a2bb2231c915312a309f38a6d64a616f27d6dade",
+          "strategy": "source_repair",
+          "provider": "mlx",
+          "model": "Hemmingway-1.5 local 4-bit"
+        },
+        {
+          "kind": "rewrite",
+          "sha256": "7cb6b246a9767ec3ee5d1dd6da003e54cd89f321f710bfb99b66e7b69ce5dee3",
+          "strategy": "source_repair",
+          "provider": "mlx",
+          "model": "Hemmingway-1.5 local 4-bit"
+        },
+        {
+          "kind": "rewrite",
+          "sha256": "418478c4b9e681300de32b71db3ba07778d29e62f1352ce67d83d4d825551f67",
+          "strategy": "local_review_quoted_full_paragraph_restoration",
+          "provider": "mlx",
+          "model": "Hemmingway-1.5 local 4-bit"
+        },
+        {
+          "kind": "rewrite",
+          "sha256": "b39170451982454ef37c9552a91a6b78c7446e96ac74063cd3fbdea94b11714a",
+          "strategy": "source_repair",
+          "provider": "mlx",
+          "model": "Hemmingway-1.5 local 4-bit"
+        },
+        {
+          "kind": "rewrite",
+          "sha256": "646797dae839d8026aa45bd6f072a82e8b0d584b491582c166c33e9e1ea5795d",
+          "strategy": "local_sentence_trim",
+          "provider": "mlx",
+          "model": "hemmingway-1.5-mlx-4bit"
+        },
+        {
+          "kind": "rewrite",
+          "sha256": "016886b37a8d23e00987e671c9c39a1f668fd5d8c2ffa11bc022a8628d0244ff",
+          "strategy": "local_paragraph_compression",
+          "provider": "mlx",
+          "model": "hemmingway-1.5-mlx-4bit"
+        }
+      ]
+    }
+  ]
+}

@@ -1,0 +1,49 @@
+{
+  "date": "2026-12-02",
+  "selector": "pangram-4",
+  "writer": "Hemmingway-1.5, local MLX",
+  "scans": [
+    {
+      "source": "examples/sql-and-nosql-original.txt",
+      "source_sha256": "bd506df30f45bc3f455e9060ce74460f3bf88cda96bc0e980aa82e1fc2d81d50",
+      "file": "examples/retest/0.1.9/sql-2.txt",
+      "sha256": "cb94de81a3891d3883958285cfe443c64674ef0f9e766b7cd8407923c7d2670c",
+      "app_word_count": 574,
+      "attempt": 2,
+      "detector_version": "4.1",
+      "label": "Human",
+      "fraction_human": 1.0,
+      "fraction_ai_assisted": 2.7112839267817785e-30,
+      "fraction_ai": 2.333828685863182e-09,
+      "observed_charge_usd": "0.30"
+    },
+    {
+      "source": "examples/secularism-and-science-original.txt",
+      "source_sha256": "0bd06d212647ff4b49532ac28f7d81259aa068188a49cd380a027f8bd6bf3b96",
+      "file": "examples/retest/0.1.9/philosophy-1.txt",
+      "sha256": "e54caedf0164525c1c10adb00bfacec3cd54c470e71b59548a9d910a39b40034",
+      "app_word_count": 1163,
+      "attempt": 4,
+      "detector_version": "4.1",
+      "label": "AI",
+      "fraction_human": 0.15549875795841217,
+      "fraction_ai_assisted": 3.527068730772216e-30,
+      "fraction_ai": 0.844501256942749,
+      "observed_charge_usd": "0.55"
+    },
+    {
+      "source": "examples/secularism-and-science-original.txt",
+      "source_sha256": "0bd06d212647ff4b49532ac28f7d81259aa068188a49cd380a027f8bd6bf3b96",
+      "file": "examples/retest/0.1.9/philosophy-2.txt",
+      "sha256": "acb1340ce529a14403c96875878885a950ab8dc0f847b8f495a119e57c24cc9b",
+      "app_word_count": 987,
+      "attempt": 3,
+      "detector_version": "4.1",
+      "label": "AI",
+      "fraction_human": 0.1244572177529335,
+      "fraction_ai_assisted": 3.2735606567337066e-17,
+      "fraction_ai": 0.8755427598953247,
+      "observed_charge_usd": "0.45"
+    }
+  ]
+}

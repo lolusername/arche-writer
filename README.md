@@ -121,6 +121,8 @@ Under **Versions & export**, choose **Download original** to recover the exact f
 
 The Mac app uses Electron. All editions share a Vue editor, a local FastAPI service, and SQLite for document history. The final test page includes the essay and its scan record. [Read the result](docs/rewrite-quality.md)
 
-[Local text dashboard](docs/text-atlas/index.html) · [Desktop packaging](desktop/README.md) · [API contract](docs/api-contract.md) · [Provider research](docs/provider-research.md) · [Third-party frontend notices](THIRD-PARTY-NOTICES.txt)
+The offline dashboard compares earlier versions of the database and secularism passages. To explore it, choose **Code → Download ZIP** on GitHub, extract the ZIP, then open **docs → text-atlas → index.html** in your browser. The 93.73% result above belongs to the essay on the [final test page](docs/rewrite-quality.md).
+
+[Desktop packaging](desktop/README.md) · [API contract](docs/api-contract.md) · [Provider research](docs/provider-research.md) · [Third-party frontend notices](THIRD-PARTY-NOTICES.txt)
 
 </details>

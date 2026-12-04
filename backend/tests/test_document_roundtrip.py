@@ -2,8 +2,60 @@ import io
 
 from bs4 import BeautifulSoup
 from docx import Document
+from docx.oxml import OxmlElement
+from docx.oxml.ns import qn
 
-from prose_lab.documents import docx_export, extract, from_markdown, markdown_export, sanitize
+from prose_lab.documents import docx_export, extract, from_markdown, import_document, markdown_export, sanitize
+
+
+def test_merged_cells_and_nested_tables_keep_each_value_once_in_reading_order():
+    document = Document()
+    table = document.add_table(rows=3, cols=2)
+    table.cell(0, 0).merge(table.cell(0, 1)).text = "Timetable"
+    table.cell(1, 0).merge(table.cell(2, 0)).text = "Tuesday"
+    cell = table.cell(1, 1)
+    cell.text = "Before"
+    cell.add_table(rows=1, cols=1).cell(0, 0).text = "Meeting moved"
+    cell.add_paragraph("After")
+    table.cell(2, 1).text = "Last session"
+    data = io.BytesIO()
+    document.save(data)
+
+    markup, text, _ = import_document("schedule.docx", data.getvalue())
+    assert text.split() == "Timetable Tuesday Before Meeting moved After Last session".split()
+    exported = docx_export(markup)
+    roundtrip = Document(io.BytesIO(exported)).tables[0]
+    assert len(roundtrip.rows) == 3
+    assert roundtrip.cell(1, 1).tables[0].cell(0, 0).text == "Meeting moved"
+    assert roundtrip.cell(2, 1).text == "Last session"
+    assert import_document("again.docx", exported)[1] == text
+
+
+def test_word_table_with_offset_row_and_trailing_nested_table_stays_aligned():
+    document = Document()
+    table = document.add_table(rows=3, cols=3)
+    table.cell(0, 0).merge(table.cell(1, 1)).text = "Shared heading"
+    table.cell(1, 2).text = "Right column"
+    tail = table.cell(2, 2)
+    tail.add_table(1, 1).cell(0, 0).text = "Final change"
+    # Word can omit leading grid positions instead of storing an empty cell.
+    row = table.rows[2]._tr
+    row.remove(row.tc_lst[0])
+    offset = OxmlElement("w:gridBefore")
+    offset.set(qn("w:val"), "1")
+    row.get_or_add_trPr().append(offset)
+    data = io.BytesIO()
+    document.save(data)
+    encoded = data.getvalue()
+    for _ in range(2):
+        markup, text, _ = import_document("offset.docx", encoded)
+        assert text.split() == "Shared heading Right column Final change".split()
+        encoded = docx_export(markup)
+        table = Document(io.BytesIO(encoded)).tables[0]
+        assert all(len(row.cells) == 3 for row in table.rows)
+        assert table.cell(1, 2).text == "Right column"
+        tail = table.cell(2, 2)
+        assert [block.tag for block in tail._tc.inner_content_elements] == [qn("w:tbl"), qn("w:p")]
 
 
 def test_markdown_table_preserves_literal_separators_and_the_following_cell():

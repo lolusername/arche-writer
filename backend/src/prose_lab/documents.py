@@ -10,6 +10,7 @@ from string import punctuation
 import bleach
 from bs4 import BeautifulSoup, NavigableString, Tag
 from docx import Document
+from docx.table import Table
 from markdown_it import MarkdownIt
 from pypdf import PdfReader
 
@@ -436,6 +437,29 @@ def plain_html(text: str, source_html: str | None = None) -> str:
     return "".join(result)
 
 
+def _word_table_html(table: Table) -> str:
+    seen = set()
+    rows = []
+    for row in table.rows:
+        cells = ["<td></td>"] * row.grid_cols_before
+        for cell in row.cells:
+            # Word repeats the same XML cell for every grid slot in a merged region.
+            if cell._tc in seen:
+                cells.append("<td></td>")
+                continue
+            seen.add(cell._tc)
+            contents = []
+            for item in cell.iter_inner_content():
+                if isinstance(item, Table):
+                    contents.append(_word_table_html(item))
+                elif item.text:
+                    contents.append("<p>" + paragraph_html(item) + "</p>")
+            cells.append("<td>" + "".join(contents) + "</td>")
+        cells.extend(["<td></td>"] * row.grid_cols_after)
+        rows.append("<tr>" + "".join(cells) + "</tr>")
+    return "<table><tbody>" + "".join(rows) + "</tbody></table>"
+
+
 def _upload_markup(filename: str, data: bytes) -> tuple[str, list[str]]:
     if len(data) > MAX_UPLOAD:
         raise ValueError("Files must be no larger than 20 MB.")
@@ -469,21 +493,9 @@ def _upload_markup(filename: str, data: bytes) -> tuple[str, list[str]]:
                     list_run = None
 
             for item in document.iter_inner_content():
-                if hasattr(item, "rows"):
+                if isinstance(item, Table):
                     finish_list()
-                    pieces.append(
-                        "<table><tbody>"
-                        + "".join(
-                            "<tr>"
-                            + "".join(
-                                "<td>" + "".join("<p>" + paragraph_html(p) + "</p>" for p in c.paragraphs) + "</td>"
-                                for c in r.cells
-                            )
-                            + "</tr>"
-                            for r in item.rows
-                        )
-                        + "</tbody></table>"
-                    )
+                    pieces.append(_word_table_html(item))
                 elif item.text.strip():
                     numbering = paragraph_numbering(item, document)
                     if numbering:
@@ -517,7 +529,7 @@ def _upload_markup(filename: str, data: bytes) -> tuple[str, list[str]]:
             finish_list()
             markup = "\n".join(pieces)
             warnings.append(
-                "DOCX extraction includes body paragraphs and tables. Headers, footers, notes, images, tracked-change detail, and exact layout are not preserved. The original file is retained."
+                "DOCX extraction includes body paragraphs and tables. Merged table cells are simplified. Headers, footers, notes, images, tracked-change detail, and exact layout are not preserved. The original file is retained."
             )
         except (zipfile.BadZipFile, KeyError) as exc:
             raise ValueError("The DOCX file could not be read. Export a fresh DOCX or UTF-8 text file.") from exc
@@ -805,14 +817,25 @@ def docx_export(markup: str) -> bytes:
                         blocks(child, container, depth + 1)
             return
         if node.name == "table":
-            rows = node.find_all("tr")
+            rows = [row for row in node.find_all("tr") if row.find_parent("table") is node]
             width = max((len(r.find_all(["td", "th"], recursive=False)) for r in rows), default=0)
             if width:
                 table = container.add_table(rows=len(rows), cols=width)
                 for ri, row in enumerate(rows):
                     for ci, cell in enumerate(row.find_all(["td", "th"], recursive=False)):
                         target = table.cell(ri, ci)
-                        inline(target.paragraphs[0], cell)
+                        initial = target.paragraphs[0]._p
+                        paragraph = None
+                        for child in cell.children:
+                            if getattr(child, "name", None) in _BLOCKS:
+                                blocks(child, target, depth)
+                                paragraph = None
+                            elif paragraph is not None or not isinstance(child, NavigableString) or str(child).strip():
+                                if paragraph is None:
+                                    paragraph = target.add_paragraph()
+                                inline(paragraph, child)
+                        if len(target._tc.inner_content_elements) > 1:
+                            target._tc.remove(initial)
             return
         if node.name in {"p", "pre"} or re.fullmatch(r"h[1-6]", node.name or ""):
             style = (

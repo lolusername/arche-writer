@@ -50,6 +50,7 @@ const html = ref(''),
   sidebarOpen = ref(false)
 const selected = computed(() => current.value?.versions.find((v) => v.id === selectedId.value))
 const editorRef = ref<{ finishPaste(): Promise<void> } | null>(null)
+const editorSession = ref(0)
 const candidate = computed(() => current.value?.versions.find((v) => v.id === candidateId.value))
 const dirty = computed(() =>
   selected.value ? html.value !== loadedHtml.value : Boolean(plain.value.trim()),
@@ -384,10 +385,12 @@ function bestResult(doc: DocumentRecord, job: Job | undefined) {
   const best = doc.versions.find((v) => v.id === job.best_version_id)
   return validScan(best) ? best : undefined
 }
-function applyDocument(doc: DocumentRecord, versionId?: string) {
+function applyDocument(doc: DocumentRecord, versionId?: string, preserveUndo = false) {
+  const source = doc.versions.find((v) => v.id === versionId) || doc.versions[0]
+  if (!preserveUndo && (current.value?.id !== doc.id || selectedId.value !== source?.id))
+    editorSession.value++
   current.value = doc
   title.value = doc.title
-  const source = doc.versions.find((v) => v.id === versionId) || doc.versions[0]
   selectedId.value = source?.id || ''
   html.value = source?.html || ''
   loadedHtml.value = html.value
@@ -409,7 +412,7 @@ async function saveCurrent(): Promise<Version | null> {
       '/api/documents',
       json('POST', { title: title.value.trim() || 'Untitled document', html: html.value }),
     )
-    applyDocument(doc)
+    applyDocument(doc, undefined, true)
     await refreshDocuments()
     return selected.value || null
   }
@@ -419,7 +422,7 @@ async function saveCurrent(): Promise<Version | null> {
     json('POST', { html: html.value, parent_id: selected.value?.id }),
   )
   const doc = await request<DocumentRecord>(`/api/documents/${current.value.id}`)
-  applyDocument(doc, v.id)
+  applyDocument(doc, v.id, true)
   await refreshDocuments()
   return v
 }
@@ -466,6 +469,7 @@ async function newDocument() {
   error.value = ''
   try {
     await saveChanges()
+    editorSession.value++
     current.value = null
     selectedId.value = ''
     candidateId.value = ''
@@ -494,6 +498,7 @@ async function selectVersion(id: string) {
     await saveChanges()
     const v = current.value.versions.find((v) => v.id === id)
     if (v) {
+      if (selectedId.value !== v.id) editorSession.value++
       selectedId.value = v.id
       html.value = v.html
       loadedHtml.value = v.html
@@ -1131,6 +1136,7 @@ onUnmounted(() => {
             <p v-for="message in current.warnings" :key="message">{{ message }}</p>
           </div>
           <RichEditor
+            :key="editorSession"
             ref="editorRef"
             v-model="html"
             :disabled="loading || busy"

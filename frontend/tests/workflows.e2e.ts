@@ -1429,3 +1429,40 @@ test('requires separate permission to remember each service key', async ({ page 
     'writer_key',
   ])
 })
+
+test('Undo in a new document cannot restore text from the previous document', async ({ page }) => {
+  await page.clock.install()
+  await fixture(page, { empty: true })
+  const editor = page.getByRole('textbox', { name: 'Document text' })
+  await editor.fill('Confidential meeting notes for the first document.')
+  await page.getByRole('button', { name: 'Save version', exact: true }).click()
+  await expect(page.locator('.save-state')).toHaveText('All versions saved')
+  await page.clock.fastForward(1000)
+  await page.getByRole('button', { name: 'New text', exact: true }).click()
+  await expect(editor).toHaveText('')
+  await editor.press('ControlOrMeta+z')
+  await expect(editor).toHaveText('')
+  await expect(page.getByRole('button', { name: 'Save version' })).toHaveCount(0)
+})
+
+test('saving preserves Undo while switching saved versions starts a fresh history', async ({
+  page,
+}) => {
+  await page.clock.install()
+  await fixture(page)
+  const editor = page.getByRole('textbox', { name: 'Document text' })
+  await editor.press('ControlOrMeta+End')
+  await page.keyboard.insertText(' Additional details for the second version.')
+  await page.getByRole('button', { name: 'Save version', exact: true }).click()
+  await expect(page.locator('.save-state')).toHaveText('All versions saved')
+  await editor.press('ControlOrMeta+z')
+  await expect(editor).toHaveText(sourceText)
+  await editor.press('ControlOrMeta+Shift+z')
+  await expect(editor).toContainText('Additional details')
+  await page.clock.fastForward(1000)
+  await page.getByText('Versions & export', { exact: true }).click()
+  await page.getByLabel('Select saved source version').selectOption('v1')
+  await expect(editor).toHaveText(sourceText)
+  await editor.press('ControlOrMeta+z')
+  await expect(editor).toHaveText(sourceText)
+})

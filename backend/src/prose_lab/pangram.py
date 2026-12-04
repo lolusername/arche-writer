@@ -97,23 +97,25 @@ class Pangram:
                 raise PendingScan(
                     "Pangram polling was interrupted. Resume this saved task to make only GET requests; no new paid submission is needed."
                 ) from exc
+            if not isinstance(result, dict):
+                raise PendingScan("Pangram returned an unreadable task result. Its task ID is saved for recovery.")
             if result.get("stage") == "STAGE_FAILED":
                 raise PendingScan(
                     "Pangram reported task failure. Its reservation and response remain unresolved; no Human classification was recorded.",
                     result,
                 )
             if result.get("stage") == "STAGE_SUCCESS":
-                if result.get("prediction_short") not in {"Human", "Mixed", "AI"}:
+                if result.get("prediction_short") not in ("Human", "Mixed", "AI"):
                     raise PendingScan("Pangram returned an unknown classification; no successful scan was recorded.")
-                if not result.get("version"):
+                if not isinstance(result.get("version"), str) or not result["version"].strip():
                     raise PendingScan("Pangram omitted its detector version; inspect the saved task in your account.")
-                if "text" not in result or normalized(result["text"]) != normalized(original):
+                if not isinstance(result.get("text"), str) or normalized(result["text"]) != normalized(original):
                     raise PendingScan(
                         "Pangram returned text that does not match the submitted version. No score was attached to it."
                     )
                 for field in ("fraction_ai", "fraction_human", "fraction_ai_assisted"):
                     value = result.get(field)
-                    if not isinstance(value, (float, int)) or not 0 <= value <= 1:
+                    if isinstance(value, bool) or not isinstance(value, (float, int)) or not 0 <= value <= 1:
                         raise PendingScan(
                             "Pangram returned invalid classification fractions; no successful scan was recorded."
                         )

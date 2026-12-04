@@ -314,6 +314,25 @@ def test_rewrite_zero_detector_calls_and_exact_provenance(api):
     assert versions[1]["scans"] == [] and "revised" in versions[1]["text"]
 
 
+@pytest.mark.parametrize(("action", "credential"), [("scan", "pangram_key"), ("rewrite", "writer_key")])
+def test_changing_billing_credentials_invalidates_existing_preview(api, action, credential):
+    client, _, _ = api
+    assert client.post("/api/credentials", json={credential: "first-fixture-key"}).status_code == 200
+    doc = document(client)
+    request, _ = job_request(client, doc, action)
+    assert client.post("/api/credentials", json={credential: "replacement-fixture-key"}).status_code == 200
+
+    stale = client.post("/api/jobs", json=request)
+    assert stale.status_code == 400 and "fresh preview" in stale.text
+    assert not FakeProvider.submitted
+    assert len(client.get(f"/api/documents/{doc['id']}").json()["versions"]) == 1
+
+    fresh, _ = job_request(client, doc, action)
+    started = client.post("/api/jobs", json=fresh)
+    assert started.status_code == 200
+    assert terminal(client, started.json()["id"])["status"] == "completed"
+
+
 def test_paid_request_needs_frozen_sufficient_budget_and_one_approval(api):
     client, app, path = api
     connect(client)
@@ -332,6 +351,35 @@ def test_paid_request_needs_frozen_sufficient_budget_and_one_approval(api):
     assert len(FakeProvider.submitted) == 1
     scan = client.get("/api/documents/" + doc["id"]).json()["versions"][0]["scans"][0]
     assert scan["label"] == "Human" and scan["provider_version"] == "4.1" and scan["raw_response"]["windows"]
+
+
+def test_stop_while_preparing_paid_client_skips_submission_and_reservation(api):
+    client, app, _ = api
+    connect(client)
+    doc = document(client)
+    entered, release, finished = threading.Event(), threading.Event(), threading.Event()
+
+    class SlowSetupProvider(FakeProvider):
+        def __init__(self, key):
+            super().__init__(key)
+            entered.set()
+            assert release.wait(5)
+
+        def close(self):
+            finished.set()
+
+    app.state.jobs.provider_factory = SlowSetupProvider
+    request, _ = job_request(client, doc, "scan")
+    jid = client.post("/api/jobs", json=request).json()["id"]
+    assert entered.wait(5)
+    try:
+        assert client.post(f"/api/jobs/{jid}/cancel").json()["status"] == "cancelled"
+    finally:
+        release.set()
+    assert finished.wait(5)
+    assert not FakeProvider.submitted
+    state = client.get(f"/api/jobs/{jid}").json()
+    assert state["status"] == "cancelled" and state["reserved_cents"] == 0
 
 
 def test_cached_same_text_avoids_second_paid_submission(api):
@@ -377,6 +425,7 @@ def test_get_timeout_resume_uses_saved_task_without_post(api):
     body, _ = job_request(client, doc, "scan")
     job = terminal(client, client.post("/api/jobs", json=body).json()["id"])
     assert job["status"] == "uncertain" and job["pending_scans"][0]["task_id"] == "task_1"
+    assert client.post("/api/jobs/" + job["id"] + "/cancel").json()["status"] == "uncertain"
     FakeProvider.pending = False
     assert client.post("/api/jobs/" + job["id"] + "/resume").status_code == 200
     recovered = terminal(client, job["id"])
@@ -479,6 +528,36 @@ def test_pangram_real_wire_contract_and_failed_stage_never_human():
         provider.poll(tid, "Exact 123 text", threading.Event())
     assert len(calls) == 2
     provider.close()
+
+
+@pytest.mark.parametrize("bad_fields", [None, {"text": None}, {"prediction_short": []}, {"fraction_ai": True}])
+def test_malformed_paid_result_can_be_recovered_without_a_second_charge(api, bad_fields):
+    client, app, _ = api
+    connect(client)
+    doc = document(client)
+    source = doc["versions"][0]["text"]
+    good = FakeProvider("fixture").poll("fixture", source, None)
+    calls = []
+
+    def handler(request):
+        calls.append(request.method)
+        if request.method == "POST":
+            return httpx.Response(200, json={"task_id": "saved-task"})
+        if len(calls) == 2:
+            return httpx.Response(200, json=[] if bad_fields is None else good | bad_fields)
+        return httpx.Response(200, json=good)
+
+    app.state.jobs.provider_factory = lambda key: Pangram(
+        key, httpx.Client(base_url="https://fixture.invalid", transport=httpx.MockTransport(handler))
+    )
+    request, _ = job_request(client, doc, "scan")
+    jid = client.post("/api/jobs", json=request).json()["id"]
+    unresolved = terminal(client, jid)
+    assert unresolved["status"] == "uncertain" and unresolved["reserved_cents"] == 6
+    assert client.get(f"/api/documents/{doc['id']}").json()["versions"][0]["scans"] == []
+    assert client.post(f"/api/jobs/{jid}/resume").status_code == 200
+    assert terminal(client, jid)["spent_cents"] == 5
+    assert calls == ["POST", "GET", "GET"]
 
 
 def test_post_network_timeout_not_retried():

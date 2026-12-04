@@ -23,7 +23,7 @@ class Jobs:
     def __init__(self, store, config, writer, provider_factory=Pangram):
         self.store, self.config, self.writer = store, config, writer
         self.provider_factory = provider_factory
-        self.review_key_salt = secrets.token_bytes(32)
+        self.approval_key_salt = secrets.token_bytes(32)
         # Serial inference avoids simultaneous 15GB model loads. API requests remain nonblocking.
         self.pool = ThreadPoolExecutor(max_workers=1, thread_name_prefix="prose-job")
         self.controls = {}
@@ -48,16 +48,30 @@ class Jobs:
         if request.action == "scan" or (request.action == "rewrite_scan" and request.scan_original):
             self._require_scannable(version)
 
-    def _review_settings(self, request):
-        key = self.config.secrets.get("review_" + request.review_provider)
-        if not key:
-            raise ValueError("Connect a key for the selected factual review provider.")
-        if request.review_model not in REVIEW_MODELS[request.review_provider]:
-            raise ValueError("Choose an available review model from the selected provider.")
-        return {"review_account": hmac.digest(self.review_key_salt, key.encode(), "sha256").hex()}
+    def _preview_settings(self, request):
+        credentials = {}
+        if request.action == "review_scan":
+            settings = {}
+            key = self.config.secrets.get("review_" + request.review_provider)
+            if not key:
+                raise ValueError("Connect a key for the selected factual review provider.")
+            if request.review_model not in REVIEW_MODELS[request.review_provider]:
+                raise ValueError("Choose an available review model from the selected provider.")
+            credentials["review_account"] = key
+        else:
+            settings = self.config.snapshot()
+            if request.action in {"rewrite", "rewrite_scan"} and settings["provider"] == "openai_compatible":
+                credentials["writer_account"] = self.config.secrets.writer_for(settings["base_url"])
+        if request.action in {"scan", "rewrite_scan", "review_scan"}:
+            credentials["pangram_account"] = self.config.secrets.get("pangram")
+        # Bind approval to the credentials in use without storing keys in the preview.
+        for name, key in credentials.items():
+            if key:
+                settings[name] = hmac.digest(self.approval_key_salt, key.encode(), "sha256").hex()
+        return settings
 
     def _review_preview(self, request, selected):
-        settings = self._review_settings(request)
+        settings = self._preview_settings(request)
         original = self.store.working_version(self.store.original_version(request.document_id))
         if max(original["word_count"], selected["word_count"]) > MAX_INPUT_WORDS:
             raise ValueError(
@@ -118,7 +132,7 @@ class Jobs:
         rewriting = request.action != "scan"
         if rewriting and version["word_count"] > MAX_INPUT_WORDS:
             raise ValueError(f"Rewrite at most {MAX_INPUT_WORDS:,} words per job. Split the document into sections.")
-        settings = self.config.snapshot()
+        settings = self._preview_settings(request)
         attempts = request.max_attempts if request.action == "rewrite_scan" else 1
         scanning = request.action in {"scan", "rewrite_scan"}
         if scanning:
@@ -232,13 +246,15 @@ class Jobs:
         version = self.store.working_version(selected)
         base = base.model_copy(update={"version_id": version["id"]})
         self._check_source_scan(base, version)
-        expected_settings = self._review_settings(base) if base.action == "review_scan" else self.config.snapshot()
+        expected_settings = self._preview_settings(base)
         if (
             preview["request"] != base.model_dump(exclude_none=True)
             or preview["source_hash"] != version["text_sha256"]
             or preview["settings"] != expected_settings
         ):
-            raise ValueError("The document, settings, or request changed. Create and approve a fresh preview.")
+            raise ValueError(
+                "The document, settings, connected account, or request changed. Create and approve a fresh preview."
+            )
         if (datetime.now(UTC) - datetime.fromisoformat(preview["created_at"])).total_seconds() > 1800:
             raise ValueError("This preview expired after 30 minutes. Create and approve a fresh preview.")
         writer_settings = preview["settings"]
@@ -268,18 +284,19 @@ class Jobs:
         return job
 
     def cancel(self, jid):
-        job = self.store.job(jid)
-        if job["status"] in {"completed", "failed", "cancelled"}:
-            return job
-        control = self.controls.get(jid)
-        if control is not None:
-            control.set()
-        return self.store.update_job(
-            jid,
-            status="cancelled",
-            phase="cancelled",
-            message="Cancellation requested. A previously submitted Pangram task may still be charged; its reservation is retained.",
-        )
+        with self.lock:
+            job = self.store.job(jid)
+            if job["status"] not in {"queued", "running"}:
+                return job
+            control = self.controls.get(jid)
+            if control is not None:
+                control.set()
+            return self.store.update_job(
+                jid,
+                status="cancelled",
+                phase="cancelled",
+                message="Cancellation requested. A Pangram submission already in progress may still be charged; its reservation is retained.",
+            )
 
     def _scan(self, jid, version, selector, cap, event):
         self._require_scannable(version)
@@ -289,17 +306,22 @@ class Jobs:
         if event.is_set():
             raise Cancelled("Stopped before scan submission.")
         estimated = price(version["word_count"], selector)
-        sid = self.store.reserve(jid, version, selector, estimated, reserve_for(estimated), cap)
-        if sid is None:
-            cached = self.store.cached_scan(version["text_sha256"], selector)
-            return self.store.add_scan(version, selector, cached["raw_response"], 0, True)
-        self.store.update_job(
-            jid,
-            phase="scanning",
-            message=f"Reserved {reserve_for(estimated)} cents before submitting the exact saved version.",
-        )
         provider = self.provider_factory(self.config.secrets.get("pangram"))
         try:
+            # Prepare the client first. Under the same lock as Stop, commit to a
+            # submission only if the job is still active. Network I/O stays outside.
+            with self.lock:
+                if event.is_set():
+                    raise Cancelled("Stopped before scan submission.")
+                sid = self.store.reserve(jid, version, selector, estimated, reserve_for(estimated), cap)
+                if sid is None:
+                    cached = self.store.cached_scan(version["text_sha256"], selector)
+                    return self.store.add_scan(version, selector, cached["raw_response"], 0, True)
+                self.store.update_job(
+                    jid,
+                    phase="scanning",
+                    message=f"Reserved {reserve_for(estimated)} cents before submitting the exact saved version.",
+                )
             tid = provider.submit(version["text"], selector)
             self.store.submission(sid, task_id=tid, state="queued")
             self.store.update_job(

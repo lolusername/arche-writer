@@ -148,10 +148,11 @@ def test_ambiguous_scan_recovers_only_corrected_receipt(api, monkeypatch):
     assert len(FakeProvider.submitted) == len(inputs) == 1
 
 
-def test_explicit_review_approval_freezes_account_and_pangram_reserve(api, monkeypatch):
+@pytest.mark.parametrize("account", ["review_openai", "pangram"])
+def test_explicit_review_approval_freezes_account_and_pangram_reserve(api, monkeypatch, account):
     client, app, _, selected, start, inputs = prepare(api, monkeypatch)
     assert client.post("/api/jobs", json={**start, "approved_cents": 0}).status_code == 400
-    app.state.config.secrets.put("review_openai", "different-account")
+    app.state.config.secrets.put(account, "different-account")
     assert client.post("/api/jobs", json=start).status_code == 400
     assert not inputs and not FakeProvider.submitted
     unscored = document(client, "Unscored source for billing boundary.")

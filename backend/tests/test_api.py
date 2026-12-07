@@ -174,6 +174,35 @@ def test_invalid_local_model_index_leaves_the_workspace_accessible(api):
     assert client.get("/api/bootstrap").status_code == 200
 
 
+@pytest.mark.parametrize("denied", ["config.json", ".cache/prose-lab-installing", "custom-python"])
+def test_inaccessible_writer_files_leave_the_workspace_accessible(api, monkeypatch, denied):
+    client, _, directory = api
+    model = directory / "model"
+    model.mkdir()
+    (model / "config.json").write_text("{}")
+    (model / "part.safetensors").touch()
+    python = model / "custom-python"
+    python.touch()
+    # A root test runner can read chmod(0) fixtures. Raise the OS error on
+    # the one affected operation so this check also covers those environments.
+    method = "stat" if denied.startswith(".cache/") else "is_file"
+    original = getattr(Path, method)
+
+    def controlled(path, *args, **kwargs):
+        if path == model / denied:
+            raise PermissionError("Access denied")
+        return original(path, *args, **kwargs)
+
+    monkeypatch.setattr(Path, method, controlled)
+    monkeypatch.setattr("platform.system", lambda: "Darwin")
+    monkeypatch.setattr("platform.machine", lambda: "arm64")
+    saved = client.put("/api/settings", json={"model_path": str(model), "python_path": str(python)})
+    assert saved.status_code == 200
+    boot = client.get("/api/bootstrap")
+    assert boot.status_code == 200
+    assert not boot.json()["writer"]["available"]
+
+
 def test_credentials_memory_only_and_connection_no_paid_calls(api):
     client, app, path = api
     connect(client)

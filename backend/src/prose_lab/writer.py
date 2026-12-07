@@ -77,6 +77,27 @@ def worker_command(mode: str, source: Path, output: Path, python_path: str = "")
     return [sys.executable, "-m", "prose_lab", mode, str(source), str(output)]
 
 
+def _local_model_ready(path: Path) -> bool:
+    try:
+        if not (path / "config.json").is_file() or not any(path.glob("*.safetensors")):
+            return False
+        try:
+            index = (path / "model.safetensors.index.json").read_text()
+        except FileNotFoundError:
+            pass  # A single-file model does not require an index.
+        else:
+            names = set(json.loads(index)["weight_map"].values())
+            if not names or not all((path / name).is_file() for name in names):
+                return False
+        try:
+            (path / ".cache/prose-lab-installing").stat()
+        except FileNotFoundError:
+            return True
+        return False
+    except (AttributeError, KeyError, OSError, TypeError, ValueError):
+        return False
+
+
 def status(settings: dict, *, has_writer_key: bool = False) -> dict:
     supported = platform.system() == "Darwin" and platform.machine() == "arm64"
     if settings["provider"] == "openai_compatible":
@@ -98,17 +119,15 @@ def status(settings: dict, *, has_writer_key: bool = False) -> dict:
             "max_input_words": MAX_INPUT_WORDS,
         }
     path = Path(settings["model_path"]) if settings["model_path"] else Path("/__missing__")
-    model_ready = (path / "config.json").is_file() and bool(list(path.glob("*.safetensors")))
-    index = path / "model.safetensors.index.json"
-    if model_ready and index.is_file():
-        try:
-            names = set(json.loads(index.read_text())["weight_map"].values())
-            model_ready = bool(names) and all((path / name).is_file() for name in names)
-        except (AttributeError, KeyError, OSError, TypeError, ValueError):
-            model_ready = False
-    external = bool(settings["python_path"] and Path(settings["python_path"]).is_file())
-    runtime = external or importlib.util.find_spec("mlx_lm") is not None
-    model_ready = model_ready and not (path / ".cache/prose-lab-installing").exists()
+    model_ready = _local_model_ready(path)
+    try:
+        runtime = (
+            Path(settings["python_path"]).is_file()
+            if settings["python_path"]
+            else importlib.util.find_spec("mlx_lm") is not None
+        )
+    except OSError:
+        runtime = False
     available = supported and model_ready and runtime
     description = (
         "Ready for local inference."

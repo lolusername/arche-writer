@@ -101,6 +101,7 @@ def build(output: Path, cached_python: Path | None) -> Path:
         shutil.copytree(source_frontend, application / "frontend")
         shutil.copyfile(Path(__file__).with_name("open_workspace.py"), application / "open_workspace.py")
         shutil.copyfile(ROOT / "THIRD-PARTY-NOTICES.txt", bundle / "THIRD-PARTY-NOTICES.txt")
+        shutil.copyfile(ROOT / "LICENSE", bundle / "LICENSE")
         (bundle / "Open arche-writer.cmd").write_bytes(LAUNCHER.replace("\n", "\r\n").encode("ascii"))
         for path in runtime.rglob("*"):
             if path.suffix.lower() in {".exe", ".pyd", ".dll"}:

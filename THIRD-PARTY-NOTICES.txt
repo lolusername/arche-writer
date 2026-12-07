@@ -1,4 +1,4 @@
-arche-writer 0.1.11
+arche-writer 0.1.12
 Third-party notices for the browser frontend
 ==========================================
 

@@ -8,11 +8,11 @@ In the final test, Pangram 4.1 labeled a 1,053-word AI-assisted essay about secu
 
 ## Download the app
 
-Choose your computer to download version 0.1.11.
+Choose your computer to download version 0.1.12.
 
-- **Mac** with an M-series chip and macOS **26.2 or later**. Open the download, drag **arche-writer** into **Applications**, then open it there. [Download for Mac](https://github.com/lolusername/arche-writer/releases/download/v0.1.11/arche-writer-0.1.11-mac-arm64.dmg)
-- **Windows 10 or later** on a 64-bit Intel or AMD PC. Right-click the download, choose **Extract All**, then double-click **Open arche-writer.cmd**. Leave its window open while you work. [Download for Windows](https://github.com/lolusername/arche-writer/releases/download/v0.1.11/arche-writer-0.1.11-windows-x64.zip)
-- **Chromebook or Debian Linux.** Enable Linux first on a Chromebook. Choose the download for your processor, open it, select **Install**, then open **arche-writer** from your apps. [Intel or AMD](https://github.com/lolusername/arche-writer/releases/download/v0.1.11/arche-writer-0.1.11-Linux-amd64.deb) · [64-bit ARM](https://github.com/lolusername/arche-writer/releases/download/v0.1.11/arche-writer-0.1.11-Linux-arm64.deb)
+- **Mac** with an M-series chip and macOS **26.2 or later**. Open the download, drag **arche-writer** into **Applications**, then open it there. [Download for Mac](https://github.com/lolusername/arche-writer/releases/download/v0.1.12/arche-writer-0.1.12-mac-arm64.dmg)
+- **Windows 10 or later** on a 64-bit Intel or AMD PC. Right-click the download, choose **Extract All**, then double-click **Open arche-writer.cmd**. Leave its window open while you work. [Download for Windows](https://github.com/lolusername/arche-writer/releases/download/v0.1.12/arche-writer-0.1.12-windows-x64.zip)
+- **Chromebook or Debian Linux.** Enable Linux first on a Chromebook. Choose the download for your processor, open it, select **Install**, then open **arche-writer** from your apps. [Intel or AMD](https://github.com/lolusername/arche-writer/releases/download/v0.1.12/arche-writer-0.1.12-Linux-amd64.deb) · [64-bit ARM](https://github.com/lolusername/arche-writer/releases/download/v0.1.12/arche-writer-0.1.12-Linux-arm64.deb)
 
 <details>
 <summary>Help choosing or opening a download</summary>
@@ -20,8 +20,7 @@ Choose your computer to download version 0.1.11.
 - **Which Mac?** Open ** → About This Mac** to find your chip and macOS version.
 - **Mac cannot verify the developer?** This release has no Apple notarization. If you trust the download, try opening it once, then look for **Open Anyway** in **System Settings → Privacy & Security**. Stop if the alert says the app is damaged or will damage your computer. [Apple’s guide to app alerts](https://support.apple.com/en-us/102445)
 - **Which Chromebook download?** Check your processor in **Diagnostics**. MediaTek and Qualcomm use ARM. A school or work device may need administrator approval. [Chromebook Linux setup](https://support.google.com/chromebook/answer/9145439)
-- **GitHub says “404”?** While this project is private, sign in with the invited account and accept the invitation.
-- **Several devices?** Extract the sharing kit, then open **Start here.html**. [Get the sharing kit for version 0.1.11](https://github.com/lolusername/arche-writer/releases/download/v0.1.11/arche-writer-0.1.11-Sharing-Kit.zip) · [All release downloads](https://github.com/lolusername/arche-writer/releases/latest)
+- **Several devices?** Extract the sharing kit, then open **Start here.html**. [Get the sharing kit for version 0.1.12](https://github.com/lolusername/arche-writer/releases/download/v0.1.12/arche-writer-0.1.12-Sharing-Kit.zip) · [All release downloads](https://github.com/lolusername/arche-writer/releases/latest)
 
 </details>
 
@@ -126,3 +125,7 @@ The offline dashboard compares earlier versions of the database and secularism p
 [Desktop packaging](desktop/README.md) · [API contract](docs/api-contract.md) · [Provider research](docs/provider-research.md) · [Third-party frontend notices](THIRD-PARTY-NOTICES.txt)
 
 </details>
+
+## License
+
+Arche-writer’s own code uses the [MIT License](LICENSE). Dependencies retain their own licenses. The optional Hemmingway model download has separate noncommercial terms, shown in the app before download.

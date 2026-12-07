@@ -1,7 +1,7 @@
 {
   "name": "arche-writer-desktop",
   "productName": "arche-writer",
-  "version": "0.1.11",
+  "version": "0.1.12",
   "private": true,
   "description": "Rewrite text and check it with Pangram within a chosen budget",
   "main": "main.cjs",
@@ -29,6 +29,7 @@
     "extraResources": [
       {"from": "../build/backend/arche-writer-api", "to": "backend", "filter": ["**/*", "!**/direct_url.json", "!**/uv_cache.json", "!**/__pycache__/**"]},
       {"from": "../frontend/dist", "to": "frontend", "filter": ["**/*"]},
+      {"from": "../LICENSE", "to": "LICENSE"},
       {"from": "../THIRD-PARTY-NOTICES.txt", "to": "THIRD-PARTY-NOTICES.txt"}
     ],
     "mac": {

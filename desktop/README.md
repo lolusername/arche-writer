@@ -34,6 +34,8 @@ npm start
 
 During development, Electron uses uv to run `python -m prose_lab` from the backend project. You can set `PROSELAB_UV_EXECUTABLE` to uv’s absolute path or `PROSELAB_BACKEND_EXECUTABLE` to a prebuilt service executable. Installed copies start the service bundled inside the app.
 
+To run the browser workflow tests, open the `frontend` directory, run `npx playwright install chromium` once, then run `npm run test:ui`. If you already have Chrome installed, you can set `CHROME_BIN` to its executable path.
+
 ## Build for Apple Silicon
 
 On an Apple Silicon Mac, run the following from the repository root. The locked MLX library sets the macOS 26.2 minimum. The build checks this requirement and performs a small Metal calculation using the packaged Python service.
@@ -49,7 +51,7 @@ npm test
 npm run dist
 ```
 
-The output includes `desktop/dist/mac-arm64/arche-writer.app`, `desktop/dist/arche-writer-0.1.11-mac-arm64.dmg` and a Mac ZIP. Inside the app, `Contents/Resources/backend` contains the service and `runtime-build.json`, which records the runtime versions and source hashes. `Contents/Resources/frontend` contains the editor. Third-party notices accompany them. [Download the installers and sharing kit](../README.md#download-the-app)
+The output includes `desktop/dist/mac-arm64/arche-writer.app`, `desktop/dist/arche-writer-0.1.12-mac-arm64.dmg` and a Mac ZIP. Inside the app, `Contents/Resources/backend` contains the service and `runtime-build.json`, which records the runtime versions and source hashes. `Contents/Resources/frontend` contains the editor. Third-party notices accompany them. [Download the installers and sharing kit](../README.md#download-the-app)
 
 ### Test the packaged app
 

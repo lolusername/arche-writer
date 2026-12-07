@@ -24,6 +24,7 @@ def build(output: Path, mac_dmg: Path | None) -> Path:
     try:
         with ZipFile(temporary, "w", compression=ZIP_STORED) as bundle:
             bundle.writestr("Start here.html", guide)
+            bundle.write(ROOT / "LICENSE", "LICENSE")
             bundle.write(ROOT / "THIRD-PARTY-NOTICES.txt", "THIRD-PARTY-NOTICES.txt")
             for package in packages:
                 name = mac_name if package == packages[0] else package.name

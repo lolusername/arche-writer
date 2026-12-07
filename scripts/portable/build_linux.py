@@ -166,6 +166,7 @@ def build(arch: str, output_dir: Path) -> None:
         notices = pkg / "usr/share/doc/arche-writer/copyright"
         notices.parent.mkdir(parents=True)
         shutil.copyfile(ROOT / "THIRD-PARTY-NOTICES.txt", notices)
+        shutil.copyfile(ROOT / "LICENSE", notices.parent / "LICENSE")
         size_kib = (
             sum(
                 file.stat().st_size

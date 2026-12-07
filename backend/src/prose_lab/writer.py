@@ -104,7 +104,7 @@ def status(settings: dict, *, has_writer_key: bool = False) -> dict:
         try:
             names = set(json.loads(index.read_text())["weight_map"].values())
             model_ready = bool(names) and all((path / name).is_file() for name in names)
-        except (ValueError, KeyError, TypeError):
+        except (AttributeError, KeyError, OSError, TypeError, ValueError):
             model_ready = False
     external = bool(settings["python_path"] and Path(settings["python_path"]).is_file())
     runtime = external or importlib.util.find_spec("mlx_lm") is not None

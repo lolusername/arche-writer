@@ -289,7 +289,9 @@ class Store:
             if row is None:
                 raise KeyError("Unknown document")
             if row["original_path"]:
-                return Path(row["original_path"]).read_bytes(), row["filename"] or "original.txt"
+                # The recorded absolute path may predate a profile move. The
+                # file is always named for the document in this profile.
+                return (self.files / did).read_bytes(), row["filename"] or "original.txt"
             text = db.execute("SELECT text FROM versions WHERE document_id=? AND kind='original'", (did,)).fetchone()[0]
             return text.encode(), "original.txt"
 

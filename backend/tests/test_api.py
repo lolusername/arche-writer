@@ -161,6 +161,19 @@ def test_auth_host_origin_and_sanitized_validation(api):
     assert response.status_code == 400 and key not in response.text
 
 
+def test_invalid_local_model_index_leaves_the_workspace_accessible(api):
+    client, _, directory = api
+    model = directory / "incomplete-model"
+    model.mkdir()
+    (model / "config.json").write_text("{}")
+    (model / "part.safetensors").touch()
+    (model / "model.safetensors.index.json").write_text('{"weight_map":null}')
+    response = client.put("/api/settings", json={"model_path": str(model)})
+    assert response.status_code == 200
+    assert not response.json()["writer"]["available"]
+    assert client.get("/api/bootstrap").status_code == 200
+
+
 def test_credentials_memory_only_and_connection_no_paid_calls(api):
     client, app, path = api
     connect(client)
@@ -256,6 +269,21 @@ def test_original_is_immutable_edits_have_no_inherited_score(api):
     assert loaded["versions"][0] == source
     assert edited["kind"] == "edit" and edited["scans"] == []
     assert client.get("/api/documents/" + doc["id"] + "/original").content == source["text"].encode()
+
+
+def test_original_download_after_moving_an_existing_profile(tmp_path):
+    directory = tmp_path / "profile"
+    app = create_app(directory, token="test-token")
+    options = {"base_url": "http://127.0.0.1", "headers": {"X-Prose-Token": "test-token"}}
+    raw = b"# Notes\r\nFriday at nine.\r\n"
+    with TestClient(app, **options) as client:
+        doc = client.post("/api/imports", files={"file": ("notes.md", raw)}).json()
+    moved = directory.rename(tmp_path / "restored")
+    with TestClient(create_app(moved, token="test-token"), **options) as client:
+        response = client.get(doc["original_download_url"])
+        assert response.status_code == 200
+        assert response.content == raw
+        assert "notes.md" in response.headers["Content-Disposition"]
 
 
 def test_paste_previews_the_same_text_before_a_version_is_saved(api):

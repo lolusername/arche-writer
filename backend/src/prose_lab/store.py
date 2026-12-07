@@ -10,7 +10,6 @@ from pathlib import Path
 from .core import compact, digest, now, words
 from .documents import markdown_document
 
-
 PENDING_SCAN_STATES = ("queued", "polling", "uncertain")
 
 

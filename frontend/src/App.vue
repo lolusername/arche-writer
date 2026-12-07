@@ -1543,12 +1543,15 @@ onUnmounted(() => {
               for scans
             </p>
             <button
-              v-if="['uncertain', 'interrupted'].includes(latestJob.status)"
+              v-if="latestJob.can_retrieve_result && boot?.pangram.configured"
               class="button secondary"
               @click="resumeJob(latestJob.id)"
             >
               Retrieve submitted result
             </button>
+            <p v-else-if="latestJob.can_retrieve_result" class="fineprint">
+              Reconnect the Pangram account that submitted this scan to retrieve its result.
+            </p>
             <p v-if="latestJob.error" class="notice error">{{ latestJob.error }}</p>
           </div>
           <div v-if="candidate || current?.versions.some((v) => v.scans.length)">

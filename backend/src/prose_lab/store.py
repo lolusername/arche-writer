@@ -11,6 +11,9 @@ from .core import compact, digest, now, words
 from .documents import markdown_document
 
 
+PENDING_SCAN_STATES = ("queued", "polling", "uncertain")
+
+
 class DraftRequestConflict(Exception):
     pass
 
@@ -457,11 +460,30 @@ class Store:
             for entry in data["pending_scans"]:
                 if entry["raw_response"]:
                     entry["raw_response"] = json.loads(entry["raw_response"])
+            self._mark_retrievable(db, [data])
             return data
+
+    @staticmethod
+    def _mark_retrievable(db, jobs):
+        unresolved = {job["id"]: job for job in jobs if job["status"] in {"uncertain", "interrupted"}}
+        if not unresolved:
+            return
+        for job in unresolved.values():
+            job["can_retrieve_result"] = False
+        placeholders = ",".join("?" for _ in unresolved)
+        # Recovery polls every pending scan. One missing provider task ID prevents recovery.
+        for row in db.execute(
+            f"SELECT job_id FROM submissions WHERE job_id IN ({placeholders}) AND state IN (?,?,?) "
+            "GROUP BY job_id HAVING MIN(COALESCE(task_id, '') != '')",
+            (*unresolved, *PENDING_SCAN_STATES),
+        ):
+            unresolved[row["job_id"]]["can_retrieve_result"] = True
 
     def jobs(self):
         with self.connect() as db:
-            return [json.loads(r[0]) for r in db.execute("SELECT data FROM jobs ORDER BY rowid DESC LIMIT 100")]
+            jobs = [json.loads(r[0]) for r in db.execute("SELECT data FROM jobs ORDER BY rowid DESC LIMIT 100")]
+            self._mark_retrievable(db, jobs)
+            return jobs
 
     def update_job(self, jid, **updates):
         with self._lock, self.connect() as db:
@@ -532,7 +554,7 @@ class Store:
             return [
                 dict(r)
                 for r in db.execute(
-                    "SELECT * FROM submissions WHERE job_id=? AND state IN ('queued','polling','uncertain')", (jid,)
+                    "SELECT * FROM submissions WHERE job_id=? AND state IN (?,?,?)", (jid, *PENDING_SCAN_STATES)
                 )
             ]
 

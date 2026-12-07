@@ -145,6 +145,7 @@ export interface Job {
   events: { time: string; message: string }[]
   error?: string
   stop_reason?: string
+  can_retrieve_result?: boolean
   pending_scans?: { state: string; task_id?: string; reserved_cents?: number }[]
 }
 export interface DesktopBridge {

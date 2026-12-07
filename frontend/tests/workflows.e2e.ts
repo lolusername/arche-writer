@@ -1030,28 +1030,33 @@ test('desktop session connection remains clear if encrypted storage fails', asyn
   ).not.toContain('test-only-desktop-secret')
 })
 
-test('a writer-only user can forget stored keys from Writing settings', async ({ page }) => {
-  await page.addInitScript(() => {
-    let cleared = false
-    ;(window as any).proseDesktop = {
-      bootstrap: async () => ({ baseUrl: '', token: 'desktop-fixture-token' }),
-      credentialsStatus: async () => ({
-        available: true,
-        saved: { pangram_key: false, writer_key: !cleared },
-      }),
-      forgetCredentials: async () => {
-        cleared = true
-        return { available: true, saved: { pangram_key: false, writer_key: false } }
-      },
-    }
+for (const savedKey of ['writer_key', 'pangram_key'] as const) {
+  test(`can forget a stored ${savedKey} when Pangram is disconnected`, async ({ page }) => {
+    await page.addInitScript((savedKey) => {
+      let cleared = false
+      ;(window as any).proseDesktop = {
+        bootstrap: async () => ({ baseUrl: '', token: 'desktop-fixture-token' }),
+        credentialsStatus: async () => ({
+          available: true,
+          saved: {
+            pangram_key: savedKey === 'pangram_key' && !cleared,
+            writer_key: savedKey === 'writer_key' && !cleared,
+          },
+        }),
+        forgetCredentials: async () => {
+          cleared = true
+          return { available: true, saved: { pangram_key: false, writer_key: false } }
+        },
+      }
+    }, savedKey)
+    await fixture(page, { empty: true, connected: false })
+    await page.getByRole('button', { name: 'Writing settings' }).click()
+    await page.getByRole('button', { name: 'Clear all API keys' }).click()
+    await expect(page.getByRole('status').filter({ hasText: 'API keys cleared.' })).toBeVisible()
+    const status = await page.evaluate(() => window.proseDesktop!.credentialsStatus!())
+    expect(status.saved[savedKey]).toBe(false)
   })
-  await fixture(page, { empty: true, connected: false })
-  await page.getByRole('button', { name: 'Writing settings' }).click()
-  await page.getByRole('button', { name: 'Clear all API keys' }).click()
-  await expect(page.getByRole('status').filter({ hasText: 'API keys cleared.' })).toBeVisible()
-  const status = await page.evaluate(() => window.proseDesktop!.credentialsStatus!())
-  expect(status.saved.writer_key).toBe(false)
-})
+}
 
 test('unsupported detector pricing is visible before any preview or scan', async ({ page }) => {
   const state = await fixture(page, { models: ['default'] })
@@ -1105,6 +1110,39 @@ test('completed loops retain the specific stop reason without claiming Human', a
   await expect(page.locator('.job-status-panel')).not.toContainText('Human')
   await expect(page.locator('.job-status-panel')).not.toContainText('Success')
 })
+
+for (const [description, status, canRetrieve] of [
+  ['an interrupted rewrite', 'interrupted', false],
+  ['a scan with no saved task ID', 'uncertain', false],
+  ['a scan with a saved task ID', 'uncertain', true],
+] as const) {
+  test(`recovery action for ${description}`, async ({ page }) => {
+    const state = await fixture(page)
+    state.jobs.push({
+      id: 'recovery-fixture',
+      status,
+      action: status === 'interrupted' ? 'rewrite' : 'scan',
+      can_retrieve_result: canRetrieve,
+      document_id: 'd1',
+      source_version_id: 'v1',
+      phase: status,
+      message: 'Stopped',
+      created_at: at,
+      updated_at: at,
+      attempt: 0,
+      max_attempts: 1,
+      spent_cents: 0,
+      reserved_cents: 0,
+      result_version_ids: [],
+      events: [],
+    })
+    await page.reload()
+    await openSaved(page)
+    await expect(page.locator('.job-status-panel')).toContainText(status)
+    const retrieve = page.getByRole('button', { name: 'Retrieve submitted result' })
+    await expect(retrieve).toHaveCount(canRetrieve ? 1 : 0)
+  })
+}
 
 test('after a regression the results open on the best scored rewrite, including when reopened', async ({
   page,

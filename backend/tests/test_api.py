@@ -462,6 +462,8 @@ def test_uncertain_post_not_retried_or_released_on_restart(api):
     body, _ = job_request(client, doc, "scan")
     job = terminal(client, client.post("/api/jobs", json=body).json()["id"])
     assert job["status"] == "uncertain" and job["reserved_cents"] == 6
+    assert job["can_retrieve_result"] is False
+    assert client.get("/api/jobs").json()[0]["can_retrieve_result"] is False
     assert client.post("/api/jobs/" + job["id"] + "/resume").status_code == 400
     from prose_lab.store import Store
 
@@ -482,6 +484,8 @@ def test_get_timeout_resume_uses_saved_task_without_post(api):
     body, _ = job_request(client, doc, "scan")
     job = terminal(client, client.post("/api/jobs", json=body).json()["id"])
     assert job["status"] == "uncertain" and job["pending_scans"][0]["task_id"] == "task_1"
+    assert job["can_retrieve_result"] is True
+    assert client.get("/api/jobs").json()[0]["can_retrieve_result"] is True
     assert client.post("/api/jobs/" + job["id"] + "/cancel").json()["status"] == "uncertain"
     FakeProvider.pending = False
     assert client.post("/api/jobs/" + job["id"] + "/resume").status_code == 200

@@ -9,7 +9,7 @@ const {createCipheriv, createDecipheriv, randomBytes} = require('node:crypto');
 const {validateCredentials, externalDocumentation, verifySender, browserPreferences} = require('../lib/security.cjs');
 const {launchSpec, freePort, startBackend, waitHealthy, stopBackend} = require('../lib/backend.cjs');
 const {createVault} = require('../lib/vault.cjs');
-const {connectAndRemember} = require('../lib/credentials.cjs');
+const {connectAndRemember, forgetCredentials} = require('../lib/credentials.cjs');
 
 function syntheticEncryption(shouldReEncrypt = false) {
   const key = randomBytes(32);
@@ -169,6 +169,24 @@ test('storage failure after verification keeps old keys and clearly reports a se
     assert.deepEqual(await fs.readFile(filename), original);
     assert.deepEqual(await vault.load(), {pangram_key: 'synthetic-working'});
     assert.equal(JSON.stringify(result).includes('synthetic-'), false);
+  } finally { await fs.rm(dir, {recursive: true, force: true}); }
+});
+
+test('forgetting keys preserves the vault when the service refuses and removes it after success', async () => {
+  const dir = await fs.mkdtemp(path.join(os.tmpdir(), 'prose-vault-'));
+  try {
+    const filename = path.join(dir, 'credentials.bin');
+    const vault = createVault({filename, platform: 'darwin', safeStorage: syntheticEncryption()});
+    await vault.save({pangram_key: 'synthetic-working'});
+    const original = await fs.readFile(filename);
+    await assert.rejects(forgetCredentials({vault, clearSession: async () => {
+      throw new Error('An active job is using these credentials.');
+    }}), /active job/);
+    assert.deepEqual(await fs.readFile(filename), original);
+    await forgetCredentials({vault, clearSession: async () => {
+      assert.deepEqual(await fs.readFile(filename), original);
+    }});
+    assert.equal(await vault.exists(), false);
   } finally { await fs.rm(dir, {recursive: true, force: true}); }
 });
 

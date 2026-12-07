@@ -1030,6 +1030,29 @@ test('desktop session connection remains clear if encrypted storage fails', asyn
   ).not.toContain('test-only-desktop-secret')
 })
 
+test('a writer-only user can forget stored keys from Writing settings', async ({ page }) => {
+  await page.addInitScript(() => {
+    let cleared = false
+    ;(window as any).proseDesktop = {
+      bootstrap: async () => ({ baseUrl: '', token: 'desktop-fixture-token' }),
+      credentialsStatus: async () => ({
+        available: true,
+        saved: { pangram_key: false, writer_key: !cleared },
+      }),
+      forgetCredentials: async () => {
+        cleared = true
+        return { available: true, saved: { pangram_key: false, writer_key: false } }
+      },
+    }
+  })
+  await fixture(page, { empty: true, connected: false })
+  await page.getByRole('button', { name: 'Writing settings' }).click()
+  await page.getByRole('button', { name: 'Clear all API keys' }).click()
+  await expect(page.getByRole('status').filter({ hasText: 'API keys cleared.' })).toBeVisible()
+  const status = await page.evaluate(() => window.proseDesktop!.credentialsStatus!())
+  expect(status.saved.writer_key).toBe(false)
+})
+
 test('unsupported detector pricing is visible before any preview or scan', async ({ page }) => {
   const state = await fixture(page, { models: ['default'] })
   await chooseAction(page, 'scan')

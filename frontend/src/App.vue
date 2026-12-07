@@ -881,17 +881,19 @@ async function connectKeys(kind: 'pangram' | 'writer' = 'pangram') {
 }
 async function forgetKeys() {
   settingsBusy.value = true
+  settingsError.value = ''
+  settingsNotice.value = ''
   try {
     if (window.proseDesktop?.forgetCredentials) await window.proseDesktop.forgetCredentials()
     else await request('/api/credentials', json('DELETE'))
-    pangramKey.value = ''
+    cancelKey()
     writerKey.value = ''
-    rememberPangram.value = false
     rememberWriter.value = false
-    await loadBootstrap()
+    await loadBootstrap(true)
     settingsNotice.value = 'API keys cleared.'
   } catch (e) {
     settingsError.value = e instanceof Error ? e.message : String(e)
+    await loadBootstrap(true).catch(() => {})
   } finally {
     settingsBusy.value = false
   }
@@ -2007,6 +2009,14 @@ onUnmounted(() => {
           </button>
         </template>
         <div class="modal-actions">
+          <button
+            v-if="!onlineSetupOnly"
+            class="text-button"
+            :disabled="settingsBusy"
+            @click="forgetKeys"
+          >
+            Clear all API keys
+          </button>
           <button class="button secondary" @click="settingsOpen = false">Close</button>
           <button
             v-if="writerMethod === 'online' && !onlineKeyReady"

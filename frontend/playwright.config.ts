@@ -8,8 +8,7 @@ export default defineConfig({
     headless: true,
     viewport: { width: 1440, height: 1080 },
     launchOptions: {
-      executablePath:
-        process.env.CHROME_BIN || '/Applications/Google Chrome.app/Contents/MacOS/Google Chrome',
+      executablePath: process.env.CHROME_BIN,
     },
     screenshot: 'only-on-failure',
   },

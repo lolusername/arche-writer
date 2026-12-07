@@ -7,7 +7,7 @@ const {mkdirSync} = require('node:fs');
 const {randomBytes} = require('node:crypto');
 const {freePort, launchSpec, startBackend, waitHealthy, stopBackend} = require('./lib/backend.cjs');
 const {createVault} = require('./lib/vault.cjs');
-const {connectAndRemember} = require('./lib/credentials.cjs');
+const {connectAndRemember, forgetCredentials} = require('./lib/credentials.cjs');
 const {configured, verifySender, browserPreferences, trustedDocument, externalDocumentation} = require('./lib/security.cjs');
 
 const smoke = process.env.PROSELAB_DESKTOP_SMOKE === '1';
@@ -82,12 +82,13 @@ function installHandlers() {
     return {available: vault.supportsPersistence, saved: savedStatus};
   });
   handleCredential('prose:credentials-forget', async () => {
-    await vault.forget();
+    await forgetCredentials({vault, clearSession: async () => {
+      const response = await fetch(baseUrl + '/api/credentials', {method: 'DELETE',
+        headers: {'X-Prose-Token': token}, redirect: 'error', signal: AbortSignal.timeout(5000)});
+      if (!response.ok) throw new Error('The local service could not clear the keys. Finish any active jobs and try again.');
+    }});
     savedStatus = {pangram_key: false, writer_key: false};
     vaultMessage = '';
-    const response = await fetch(baseUrl + '/api/credentials', {method: 'DELETE',
-      headers: {'X-Prose-Token': token}, redirect: 'error', signal: AbortSignal.timeout(5000)});
-    if (!response.ok) throw new Error('Saved keys were removed. Restart to clear the current service session.');
     return {available: vault.supportsPersistence, saved: savedStatus};
   });
   handle('prose:open-external', async raw => {

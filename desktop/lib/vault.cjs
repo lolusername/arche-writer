@@ -61,8 +61,8 @@ function createVault({safeStorage, filename, platform = process.platform}) {
     return merged;
   }
   async function forget() {
-    await fs.rm(filename, {force: true});
     await fs.rm(filename + '.pending', {force: true});
+    await fs.rm(filename, {force: true});
   }
   return {supportsPersistence, available, exists, load, save, forget, skippedLegacyWriter: () => legacyWriterSkipped};
 }

@@ -18,4 +18,14 @@ async function connectAndRemember({fields, vault, connect, saved}) {
   }
 }
 
-module.exports = {connectAndRemember};
+async function forgetCredentials({vault, clearSession}) {
+  // The service can refuse to clear credentials while a job is using them.
+  await clearSession();
+  try {
+    await vault.forget();
+  } catch {
+    throw new Error('Keys were cleared for this session. Try again to remove them from disk.');
+  }
+}
+
+module.exports = {connectAndRemember, forgetCredentials};
